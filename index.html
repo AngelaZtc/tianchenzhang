@@ -32,21 +32,21 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 ::selection{background:var(--champagne);color:var(--ink)}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
 .label{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin:0;font-weight:500}
 
 /* ---------- header ---------- */
 header.top{position:sticky;top:0;z-index:30;background:rgba(246,241,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
-.brand{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center;min-height:40px;white-space:nowrap}
+.brand{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .brand em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.03em;font-size:16px;color:var(--gold);margin-left:12px;font-weight:400}
 nav.main{display:flex;gap:clamp(16px,3.5vw,44px)}
-nav.main a{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;min-height:40px;transition:color .3s}
+nav.main a{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;min-height:44px;transition:color .3s}
 nav.main a:hover{color:var(--ink)}
 
 /* ---------- hero: journal cover ---------- */
-.hero{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);color:#14120f;min-height:calc(100svh - 63px);
+.hero{position:relative;overflow:clip;display:grid;grid-template-columns:56px minmax(0,1fr);color:#14120f;min-height:calc(100svh - 63px);
   background-color:#f4f2ec;
   background-image:
     repeating-linear-gradient(0deg,rgba(20,18,15,.018) 0 1px,transparent 1px 6px),
@@ -94,7 +94,7 @@ nav.main a:hover{color:var(--ink)}
 .cover-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #14120f;box-shadow:0 -4px 0 -3px #14120f;padding:14px 0 6px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase}
 .cover-foot p{margin:0;white-space:nowrap}
 .cover-foot .cf-c{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.04em;font-size:17px;color:#8a7c66}
-.cover-open{display:inline-flex;align-items:center;gap:10px;min-height:40px;font-weight:500;white-space:nowrap}
+.cover-open{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:500;white-space:nowrap}
 .cover-open .arr{display:inline-block;transition:transform .4s ease}
 .cover-open:hover .arr{transform:translateY(4px)}
 .js .hero h1 .l1>span{animation:lineup 1.1s cubic-bezier(.19,1,.22,1) .08s both}
@@ -138,31 +138,117 @@ section{padding:clamp(72px,10vw,140px) 0}
 /* ---------- footer / contact ---------- */
 footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px}
 .foot-label{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--champagne);margin:0 0 28px;font-weight:500}
-.foot-mail{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(30px,5.4vw,72px);line-height:1.1;letter-spacing:-.01em;border-bottom:1px solid var(--line-dark);padding-bottom:10px;transition:color .35s,border-color .35s;word-break:break-all}
+.foot-mail{display:inline-block;min-height:44px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(30px,5.4vw,72px);line-height:1.1;letter-spacing:-.01em;border-bottom:1px solid var(--line-dark);padding-bottom:10px;transition:color .35s,border-color .35s;word-break:break-all}
 .foot-mail:hover{color:var(--champagne);border-color:var(--champagne)}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(56px,8vw,96px);padding-top:24px;border-top:1px solid var(--line-dark);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
 .foot-base p{margin:0}
 
-/* ---------- case study ---------- */
-.case{padding:clamp(40px,6vw,72px) 0 clamp(80px,10vw,140px)}
-.back{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:inline-flex;min-height:40px;align-items:center;transition:color .3s}
-.back:hover{color:var(--gold)}
-.case-head{position:relative;margin:clamp(28px,5vw,64px) 0 clamp(44px,7vw,88px)}
-.case-no{font-family:var(--serif);font-weight:300;font-size:clamp(110px,17vw,230px);line-height:.85;color:transparent;-webkit-text-stroke:1px var(--champagne);margin:0}
-.case-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,128px);line-height:.98;letter-spacing:-.012em;margin:10px 0 0}
-.case-head h1 em{font-style:italic;font-weight:300}
-.case-abstract{font-family:var(--serif);font-size:clamp(23px,3vw,34px);line-height:1.42;color:var(--muted);margin:clamp(26px,4vw,40px) 0 0;max-width:32em}
-.case-note{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:22px 0 0;font-weight:500}
-.case-video{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--gold);padding-bottom:4px;min-height:36px;transition:color .3s}
-.case-video:hover{color:var(--gold)}
-.figs{display:grid;gap:clamp(28px,4.5vw,64px)}
-.figs img{width:100%;background:#fff}
-.pn-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--ink);padding-top:36px}
-.pn span{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+/* ---------- case study: journal plates ---------- */
+.case{position:relative;overflow:clip;padding:0 0 clamp(80px,10vw,140px);color:#14120f;
+  background-color:#f4f2ec;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(20,18,15,.018) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(90deg,rgba(20,18,15,.014) 0 1px,transparent 1px 6px),
+    radial-gradient(130% 70% at 50% 0%,#fcfbf7 0%,#f4f2ec 58%,#eee8dc 100%)}
+.case-top{position:relative;z-index:3;padding-top:clamp(22px,3vw,36px)}
+.case-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:3px solid #14120f;border-bottom:1px solid #14120f;padding:5px 0;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
+.case-topbar p{margin:0;white-space:nowrap}
+.case-topbar .case-journal{color:var(--red)}
+.back{color:var(--muted);display:inline-flex;min-height:44px;align-items:center;transition:color .3s}
+.back:hover{color:var(--red)}
+.case-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);grid-template-areas:"kicker kicker" "number intro" "title title";column-gap:clamp(40px,7vw,110px);margin:clamp(26px,4vw,52px) 0 0}
+.case-kicker{grid-area:kicker;display:flex;justify-content:space-between;gap:20px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:#8a7c66}
+.case-kicker span:first-child{color:var(--red)}
+.case-no{grid-area:number;align-self:end;font-family:var(--display);font-weight:400;font-size:clamp(132px,16vw,232px);line-height:.76;color:transparent;-webkit-text-stroke:1px #b39468;margin:clamp(24px,4vw,52px) 0 0}
+.case-intro{grid-area:intro;align-self:end;padding-bottom:4px}
+.case-abstract{font-family:var(--serif);font-size:clamp(25px,2.5vw,36px);line-height:1.32;color:#4f483d;margin:0;max-width:22em}
+.case-note{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:20px 0 0;font-weight:500;line-height:1.7}
+.case-video{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--gold);min-height:44px;transition:color .3s,border-color .3s}
+.case-video:hover{color:var(--red);border-color:var(--red)}
+.case-head h1{grid-area:title;position:relative;z-index:4;font-family:var(--serif);font-weight:400;font-size:clamp(76px,10.5vw,164px);line-height:.86;letter-spacing:-.018em;margin:clamp(30px,4.5vw,64px) 0 -.21em;max-width:10.5em}
+.case-head h1 em{font-style:italic;font-weight:300;color:var(--gold)}
+.figs{position:relative;z-index:1}
+.fig{--plate:86%;margin:0;position:relative}
+.fig + .fig{margin-top:clamp(78px,10vw,152px)}
+.fig-inner{position:relative;max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+.fig--bleed .fig-inner{max-width:none;padding:0}
+.fig-plate{position:relative;z-index:1;width:var(--plate)}
+.fig--bleed .fig-plate{width:100%}
+.fig--wide{--plate:91%}
+.fig--inset{--plate:76%}
+.fig--center{--plate:84%}
+.fig--tall{--plate:min(78%,980px)}
+.fig--tall.fig--inset{--plate:min(72%,900px)}
+.is-left .fig-plate{margin-right:auto}
+.is-right .fig-plate{margin-left:auto}
+.is-center .fig-plate{margin-inline:auto}
+.fig-image{display:block;background:#fff}
+.fig--plate .fig-image,.fig--tall .fig-image{padding:clamp(6px,1vw,12px);background:#fbfaf6;border:1px solid #14120f;outline:1px solid rgba(20,18,15,.34);outline-offset:6px}
+.fig--bleed .fig-image{border-block:1px solid #14120f}
+.fig img{width:100%;height:auto;background:#fff}
+.fig-ghost{position:absolute;z-index:2;top:-.34em;font-family:var(--display);font-size:clamp(104px,12vw,184px);line-height:.78;color:transparent;-webkit-text-stroke:1px rgba(169,135,79,.74);pointer-events:none}
+.is-left .fig-ghost,.is-center .fig-ghost{right:clamp(20px,5vw,72px)}
+.is-right .fig-ghost{left:clamp(20px,5vw,72px)}
+.fig-side{position:absolute;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.36em;text-transform:uppercase;color:#9c8f78;white-space:nowrap;font-weight:500}
+.is-left .fig-side{right:24px}
+.is-right .fig-side{left:24px;transform:translateY(-50%) rotate(180deg)}
+.fig figcaption{display:flex;align-items:center;gap:14px;margin-top:24px;min-height:44px}
+.fig--bleed figcaption{max-width:1360px;margin:24px auto 0;padding:0 clamp(20px,5vw,72px)}
+.fig-no{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--red);font-weight:500;white-space:nowrap}
+.fig-cap{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.1;color:#4f483d;white-space:nowrap}
+.fig-leader{flex:1;border-bottom:1px dotted #b3a888;min-width:24px;transform:translateY(2px)}
+.fig-page{font-family:var(--display);font-size:16px;color:var(--gold);white-space:nowrap}
+.fig-original{display:inline-flex;align-items:center;min-height:44px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#6e6353;white-space:nowrap;transition:color .3s}
+.fig-original:hover{color:var(--red)}
+.case-end{margin-top:clamp(80px,10vw,140px)}
+.pn-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:3px solid #14120f;box-shadow:0 -5px 0 -4px #14120f;padding-top:34px}
+.pn{display:block;min-height:76px}
+.pn span{display:block;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;font-weight:500}
 .pn strong{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,48px);line-height:1.05;transition:color .3s}
 .pn strong em{font-style:italic;font-weight:300;color:var(--gold)}
-.pn:hover strong{color:var(--gold)}
+.pn:hover strong{color:var(--red)}
 .pn.next{text-align:right}
+@media (max-width:980px){
+  .case-head{grid-template-columns:minmax(0,.82fr) minmax(300px,1fr);column-gap:44px}
+  .fig--wide{--plate:94%}
+  .fig--inset{--plate:84%}
+  .fig--center{--plate:90%}
+  .fig--tall{--plate:min(86%,980px)}
+  .fig--tall.fig--inset{--plate:min(82%,900px)}
+  .fig-side{display:none}
+}
+@media (max-width:680px){
+  .case{padding-bottom:76px}
+  .case-top{padding-top:18px}
+  .case-topbar{gap:14px;padding:2px 0;font-size:9px;letter-spacing:.2em}
+  .case-topbar .case-journal{display:none}
+  .case-head{display:block;margin-top:24px}
+  .case-kicker{gap:12px;font-size:9px;letter-spacing:.2em}
+  .case-no{font-size:104px;margin:28px 0 0}
+  .case-intro{margin-top:18px;padding-bottom:0}
+  .case-abstract{font-size:24px;line-height:1.34;max-width:19em}
+  .case-note{font-size:9.5px;letter-spacing:.18em}
+  .case-head h1{font-size:clamp(56px,15.5vw,72px);line-height:.9;margin:34px 0 -.18em;max-width:none}
+  .fig + .fig{margin-top:72px}
+  .fig-inner{padding:0 16px}
+  .fig--bleed .fig-inner{padding:0}
+  .fig--wide,.fig--center,.fig--tall{--plate:100%}
+  .fig--inset,.fig--tall.fig--inset{--plate:92%}
+  .fig--plate .fig-image,.fig--tall .fig-image{padding:6px;outline-offset:4px}
+  .fig-ghost{font-size:82px;top:-38px}
+  .is-left .fig-ghost,.is-center .fig-ghost{right:16px}
+  .is-right .fig-ghost{left:16px}
+  .fig figcaption{flex-wrap:wrap;gap:2px 12px;margin-top:18px}
+  .fig--bleed figcaption{margin-top:18px;padding:0 16px}
+  .fig-no{font-size:9.5px;letter-spacing:.22em}
+  .fig-cap{flex:1 1 auto;white-space:normal;font-size:19px}
+  .fig-leader{display:none}
+  .fig-page{font-size:15px}
+  .fig-original{margin-left:auto;font-size:9px;letter-spacing:.2em}
+  .case-end{margin-top:76px}
+  .pn-row{padding-top:28px}
+  .pn{min-height:68px}
+}
 
 /* ---------- motion ---------- */
 .js .reveal.in{animation:rise 1.05s cubic-bezier(.19,1,.22,1) both}
@@ -187,10 +273,10 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
 }
 @media (max-width:680px){
   .bar{flex-wrap:wrap;padding-top:8px;padding-bottom:2px;row-gap:0}
-  .brand{font-size:11px;letter-spacing:.26em;min-height:36px}
+  .brand{font-size:11px;letter-spacing:.26em;min-height:44px}
   .brand em{display:none}
   nav.main{width:100%;justify-content:space-between;gap:8px}
-  nav.main a{font-size:10.5px;letter-spacing:.18em;min-height:38px}
+  nav.main a{font-size:10.5px;letter-spacing:.18em;min-height:44px;padding:0 2px}
   .hero{grid-template-columns:34px minmax(0,1fr);min-height:0}
   .spine span{font-size:9px;letter-spacing:.36em}
   .cover{padding:10px}
@@ -198,13 +284,13 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
   .cover-top{font-size:9px;letter-spacing:.2em}
   .cover-top .ct-c{display:none}
   .masthead{padding:26px 0 22px}
-  .hero h1{font-size:18.5vw}
-  .hero h1 .l2{margin-left:11vw}
+  .hero h1{font-size:17.8vw}
+  .hero h1 .l2{margin-left:10vw}
   .issue-no{display:none}
   .c-title{white-space:normal}
   .cover-grid{gap:30px;padding:24px 0 30px}
   .departments{grid-template-columns:1fr}
-  .contents a{gap:10px;padding:10px 2px}
+  .contents a{gap:10px;padding:10px 2px;min-height:54px}
   .c-disc{display:none}
   .cover-foot{font-size:9px;letter-spacing:.18em;gap:12px}
   .cover-foot .cf-c{display:none}
@@ -214,6 +300,8 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
   .pn.next{text-align:left}
   .pn.empty{display:none}
   .sec-range{display:none}
+  .foot-mail{font-size:clamp(26px,7.2vw,32px);letter-spacing:-.02em;word-break:normal;overflow-wrap:anywhere}
+  .about-text{font-size:27px;line-height:1.42}
 }
 </style>
 </head>
@@ -319,127 +407,353 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
 </div>
 
 <article class="case" id="case-beauty-isle" hidden>
-  <div class="wrap">
-    <a class="back" href="#work">← All works</a>
+  <div class="wrap case-top">
+    <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
+      <div class="case-kicker"><span>N&ordm;01</span><span>UI/UX &middot; App</span><span>08 Plates</span></div>
       <p class="case-no" aria-hidden="true">01</p>
+      <div class="case-intro">
+          <p class="case-abstract">A beauty app concept that identifies the cosmetics in any makeup look from a single photo, and lets you buy the exact products.</p>
+          <a class="case-video" href="https://youtu.be/dBB4xLm3-NM" target="_blank" rel="noopener">Watch the project video <span aria-hidden="true">↗</span></a>
+      </div>
       <h1>Beauty <em>Isle</em></h1>
-      <p class="case-abstract">A beauty app concept that identifies the cosmetics in any makeup look from a single photo, and lets you buy the exact products.</p>
-      <a class="case-video" href="https://youtu.be/dBB4xLm3-NM" target="_blank" rel="noopener">Watch the project video <span aria-hidden="true">↗</span></a>
     </header>
-    <div class="figs">
-      <img class="reveal" src="assets/projects/1.1.png?v=original2" alt="Beauty Isle — project overview" loading="lazy">
-      <img class="reveal" src="assets/projects/1.2.png?v=original2" alt="Beauty Isle — user personas" loading="lazy">
-      <img class="reveal" src="assets/projects/1.3.png?v=original2" alt="Beauty Isle — style guide and logo" loading="lazy">
-      <img class="reveal" src="assets/projects/1.4.png?v=original2" alt="Beauty Isle — brand applications" loading="lazy">
-      <img class="reveal" src="assets/projects/1.5.png?v=original2" alt="Beauty Isle — app screens" loading="lazy">
-      <img class="reveal" src="assets/projects/1.6.png?v=original2" alt="Beauty Isle — makeup identification screens" loading="lazy">
-      <img class="reveal" src="assets/projects/1.7.png?v=original2" alt="Beauty Isle — feed and detail screens" loading="lazy">
-      <img class="reveal" src="assets/projects/1.8.png?v=original2" alt="Beauty Isle — settings screen" loading="lazy">
-    </div>
+  </div>
+  <div class="figs">
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/1.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — project overview"><img src="assets/projects/1.1.png?v=original2" alt="Beauty Isle — project overview" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 08</span><a class="fig-original" href="assets/projects/1.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--wide is-right reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/1.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — user personas"><img src="assets/projects/1.2.png?v=original2" alt="Beauty Isle — user personas" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">User personas</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 08</span><a class="fig-original" href="assets/projects/1.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--inset is-left reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">03</span>
+        <span class="fig-side" aria-hidden="true">Beauty Isle &middot; Portfolio Journal</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/1.3.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — style guide and logo"><img src="assets/projects/1.3.png?v=original2" alt="Beauty Isle — style guide and logo" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Style guide and logo</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 08</span><a class="fig-original" href="assets/projects/1.3.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/1.4.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — brand applications"><img src="assets/projects/1.4.png?v=original2" alt="Beauty Isle — brand applications" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Brand applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 08</span><a class="fig-original" href="assets/projects/1.4.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--center is-center reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">05</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/1.5.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — app screens"><img src="assets/projects/1.5.png?v=original2" alt="Beauty Isle — app screens" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 05</span><span class="fig-cap">App screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 05 / 08</span><a class="fig-original" href="assets/projects/1.5.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--inset is-right reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">06</span>
+        <span class="fig-side" aria-hidden="true">Beauty Isle &middot; Portfolio Journal</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/1.6.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — makeup identification screens"><img src="assets/projects/1.6.png?v=original2" alt="Beauty Isle — makeup identification screens" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 06</span><span class="fig-cap">Makeup identification screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 06 / 08</span><a class="fig-original" href="assets/projects/1.6.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--wide is-left reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/1.7.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — feed and detail screens"><img src="assets/projects/1.7.png?v=original2" alt="Beauty Isle — feed and detail screens" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 07</span><span class="fig-cap">Feed and detail screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 07 / 08</span><a class="fig-original" href="assets/projects/1.7.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/1.8.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — settings screen"><img src="assets/projects/1.8.png?v=original2" alt="Beauty Isle — settings screen" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 08</span><span class="fig-cap">Settings screen</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 08 / 08</span><a class="fig-original" href="assets/projects/1.8.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap case-end">
     <nav class="pn-row" aria-label="More projects"><span class="pn empty"></span><a class="pn next" href="#/work/words-in-ink"><span>Next project →</span><strong><em>02</em> — Words in Ink</strong></a></nav>
   </div>
 </article>
 
 <article class="case" id="case-words-in-ink" hidden>
-  <div class="wrap">
-    <a class="back" href="#work">← All works</a>
+  <div class="wrap case-top">
+    <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
+      <div class="case-kicker"><span>N&ordm;02</span><span>Web &middot; Calligraphy</span><span>02 Plates</span></div>
       <p class="case-no" aria-hidden="true">02</p>
+      <div class="case-intro">
+          <p class="case-abstract">A website introducing the styles and history of traditional Chinese calligraphy, designed in the black-and-white language of ink.</p>
+          <a class="case-video" href="https://youtu.be/RzzO5zG8pc" target="_blank" rel="noopener">Watch the project video <span aria-hidden="true">↗</span></a>
+      </div>
       <h1>Words <em>in Ink</em></h1>
-      <p class="case-abstract">A website introducing the styles and history of traditional Chinese calligraphy, designed in the black-and-white language of ink.</p>
-      <a class="case-video" href="https://youtu.be/RzzO5zG8pc" target="_blank" rel="noopener">Watch the project video <span aria-hidden="true">↗</span></a>
     </header>
-    <div class="figs">
-      <img class="reveal" src="assets/projects/2.1.png?v=original2" alt="Words in Ink — project overview" loading="lazy">
-      <img class="reveal" src="assets/projects/2.2.png?v=original2" alt="Words in Ink — website pages" loading="lazy">
-    </div>
+  </div>
+  <div class="figs">
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/2.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Words in Ink — project overview"><img src="assets/projects/2.1.png?v=original2" alt="Words in Ink — project overview" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span><a class="fig-original" href="assets/projects/2.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--wide is-right reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">02</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/2.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Words in Ink — website pages"><img src="assets/projects/2.2.png?v=original2" alt="Words in Ink — website pages" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Website pages</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span><a class="fig-original" href="assets/projects/2.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap case-end">
     <nav class="pn-row" aria-label="More projects"><a class="pn prev" href="#/work/beauty-isle"><span>← Previous project</span><strong><em>01</em> — Beauty Isle</strong></a><a class="pn next" href="#/work/roosewood"><span>Next project →</span><strong><em>03</em> — Roosewood</strong></a></nav>
   </div>
 </article>
 
 <article class="case" id="case-roosewood" hidden>
-  <div class="wrap">
-    <a class="back" href="#work">← All works</a>
+  <div class="wrap case-top">
+    <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
+      <div class="case-kicker"><span>N&ordm;03</span><span>Brand &amp; Web</span><span>05 Plates</span></div>
       <p class="case-no" aria-hidden="true">03</p>
+      <div class="case-intro">
+          <p class="case-abstract">A research-led brand and website for Rosewood, a DIY ice cream experience built around rose and wood.</p>
+      </div>
       <h1>Roose<em>wood</em></h1>
-      <p class="case-abstract">A research-led brand and website for Rosewood, a DIY ice cream experience built around rose and wood.</p>
     </header>
-    <div class="figs">
-      <img class="reveal" src="assets/projects/3.1.png?v=original2" alt="Roosewood — project overview" loading="lazy">
-      <img class="reveal" src="assets/projects/3.2.png?v=original2" alt="Roosewood — market research" loading="lazy">
-      <img class="reveal" src="assets/projects/3.3.png?v=original2" alt="Roosewood — research report" loading="lazy">
-      <img class="reveal" src="assets/projects/3.4.png?v=original2" alt="Roosewood — survey findings" loading="lazy">
-      <img class="reveal" src="assets/projects/3.5.png?v=original2" alt="Roosewood — website design" loading="lazy">
-    </div>
+  </div>
+  <div class="figs">
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/3.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — project overview"><img src="assets/projects/3.1.png?v=original2" alt="Roosewood — project overview" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 05</span><a class="fig-original" href="assets/projects/3.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--inset is-left reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">02</span>
+        <span class="fig-side" aria-hidden="true">Roosewood &middot; Portfolio Journal</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/3.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — market research"><img src="assets/projects/3.2.png?v=original2" alt="Roosewood — market research" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Market research</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 05</span><a class="fig-original" href="assets/projects/3.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--wide is-right reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/3.3.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — research report"><img src="assets/projects/3.3.png?v=original2" alt="Roosewood — research report" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Research report</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 05</span><a class="fig-original" href="assets/projects/3.3.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--inset is-right reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">04</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/3.4.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — survey findings"><img src="assets/projects/3.4.png?v=original2" alt="Roosewood — survey findings" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Survey findings</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 05</span><a class="fig-original" href="assets/projects/3.4.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/3.5.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — website design"><img src="assets/projects/3.5.png?v=original2" alt="Roosewood — website design" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 05</span><span class="fig-cap">Website design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 05 / 05</span><a class="fig-original" href="assets/projects/3.5.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap case-end">
     <nav class="pn-row" aria-label="More projects"><a class="pn prev" href="#/work/words-in-ink"><span>← Previous project</span><strong><em>02</em> — Words in Ink</strong></a><a class="pn next" href="#/work/tamarind"><span>Next project →</span><strong><em>04</em> — Tamarind</strong></a></nav>
   </div>
 </article>
 
 <article class="case" id="case-tamarind" hidden>
-  <div class="wrap">
-    <a class="back" href="#work">← All works</a>
+  <div class="wrap case-top">
+    <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
+      <div class="case-kicker"><span>N&ordm;04</span><span>Brand Identity</span><span>04 Plates</span></div>
       <p class="case-no" aria-hidden="true">04</p>
+      <div class="case-intro">
+          <p class="case-abstract">A complete identity system for an Ann Arbor bulk-foods brand, built on a trio of tamarind pods and colours drawn from nature.</p>
+      </div>
       <h1>Tama<em>rind</em></h1>
-      <p class="case-abstract">A complete identity system for an Ann Arbor bulk-foods brand, built on a trio of tamarind pods and colours drawn from nature.</p>
     </header>
-    <div class="figs">
-      <img class="reveal" src="assets/projects/4.1.png?v=original2" alt="Tamarind — mark design" loading="lazy">
-      <img class="reveal" src="assets/projects/4.2.png?v=original2" alt="Tamarind — typeface and logotype" loading="lazy">
-      <img class="reveal" src="assets/projects/4.3.png?v=original2" alt="Tamarind — logo variations" loading="lazy">
-      <img class="reveal" src="assets/projects/4.4.png?v=original2" alt="Tamarind — applications" loading="lazy">
-    </div>
+  </div>
+  <div class="figs">
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/4.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Tamarind — mark design"><img src="assets/projects/4.1.png?v=original2" alt="Tamarind — mark design" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Mark design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 04</span><a class="fig-original" href="assets/projects/4.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--wide is-right reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/4.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Tamarind — typeface and logotype"><img src="assets/projects/4.2.png?v=original2" alt="Tamarind — typeface and logotype" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Typeface and logotype</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 04</span><a class="fig-original" href="assets/projects/4.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--inset is-left reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">03</span>
+        <span class="fig-side" aria-hidden="true">Tamarind &middot; Portfolio Journal</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/4.3.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Tamarind — logo variations"><img src="assets/projects/4.3.png?v=original2" alt="Tamarind — logo variations" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Logo variations</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 04</span><a class="fig-original" href="assets/projects/4.3.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/4.4.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Tamarind — applications"><img src="assets/projects/4.4.png?v=original2" alt="Tamarind — applications" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 04</span><a class="fig-original" href="assets/projects/4.4.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap case-end">
     <nav class="pn-row" aria-label="More projects"><a class="pn prev" href="#/work/roosewood"><span>← Previous project</span><strong><em>03</em> — Roosewood</strong></a><a class="pn next" href="#/work/ondines"><span>Next project →</span><strong><em>05</em> — ONDINE&rsquo;S</strong></a></nav>
   </div>
 </article>
 
 <article class="case" id="case-ondines" hidden>
-  <div class="wrap">
-    <a class="back" href="#work">← All works</a>
+  <div class="wrap case-top">
+    <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
+      <div class="case-kicker"><span>N&ordm;05</span><span>Packaging</span><span>02 Plates</span></div>
       <p class="case-no" aria-hidden="true">05</p>
+      <div class="case-intro">
+          <p class="case-abstract">Packaging for a handmade lemonade brand: bottle tags and paper bags in a clean, delicate aesthetic.</p>
+          <p class="case-note">Honorable Mention, Student Juried Exhibition, Schick Art Gallery, 2022</p>
+      </div>
       <h1>ONDINE&rsquo;S</h1>
-      <p class="case-abstract">Packaging for a handmade lemonade brand: bottle tags and paper bags in a clean, delicate aesthetic.</p>
-      <p class="case-note">Honorable Mention, Student Juried Exhibition, Schick Art Gallery, 2022</p>
     </header>
-    <div class="figs">
-      <img class="reveal" src="assets/projects/5.1.png?v=original2" alt="ONDINE'S — paper bag design" loading="lazy">
-      <img class="reveal" src="assets/projects/5.2.png?v=original2" alt="ONDINE'S — bottle tags and final packaging" loading="lazy">
-    </div>
+  </div>
+  <div class="figs">
+    <figure class="fig fig--bleed reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/5.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: ONDINE&#x27;S — paper bag design"><img src="assets/projects/5.1.png?v=original2" alt="ONDINE&#x27;S — paper bag design" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Paper bag design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span><a class="fig-original" href="assets/projects/5.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--plate fig--wide is-left reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">02</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/5.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: ONDINE&#x27;S — bottle tags and final packaging"><img src="assets/projects/5.2.png?v=original2" alt="ONDINE&#x27;S — bottle tags and final packaging" width="2200" height="989" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Bottle tags and final packaging</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span><a class="fig-original" href="assets/projects/5.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap case-end">
     <nav class="pn-row" aria-label="More projects"><a class="pn prev" href="#/work/tamarind"><span>← Previous project</span><strong><em>04</em> — Tamarind</strong></a><a class="pn next" href="#/work/junbucha"><span>Next project →</span><strong><em>06</em> — Junbucha</strong></a></nav>
   </div>
 </article>
 
 <article class="case" id="case-junbucha" hidden>
-  <div class="wrap">
-    <a class="back" href="#work">← All works</a>
+  <div class="wrap case-top">
+    <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
+      <div class="case-kicker"><span>N&ordm;06</span><span>Brand Redesign</span><span>02 Plates</span></div>
       <p class="case-no" aria-hidden="true">06</p>
+      <div class="case-intro">
+          <p class="case-abstract">A full rebrand of a small-batch kombucha label, from the J-and-leaf mark to packaging, web and merchandise.</p>
+      </div>
       <h1>Jun<em>bucha</em></h1>
-      <p class="case-abstract">A full rebrand of a small-batch kombucha label, from the J-and-leaf mark to packaging, web and merchandise.</p>
     </header>
-    <div class="figs">
-      <img class="reveal" src="assets/projects/6.1.png?v=original2" alt="Junbucha — logo design" loading="lazy">
-      <img class="reveal" src="assets/projects/6.2.png?v=original2" alt="Junbucha — brand applications" loading="lazy">
-    </div>
+  </div>
+  <div class="figs">
+    <figure class="fig fig--tall is-center reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/6.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Junbucha — logo design"><img src="assets/projects/6.1.png?v=original2" alt="Junbucha — logo design" width="2200" height="1979" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Logo design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span><a class="fig-original" href="assets/projects/6.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--tall fig--inset is-left reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">02</span>
+        <span class="fig-side" aria-hidden="true">Junbucha &middot; Portfolio Journal</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/6.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Junbucha — brand applications"><img src="assets/projects/6.2.png?v=original2" alt="Junbucha — brand applications" width="2200" height="1979" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Brand applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span><a class="fig-original" href="assets/projects/6.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap case-end">
     <nav class="pn-row" aria-label="More projects"><a class="pn prev" href="#/work/ondines"><span>← Previous project</span><strong><em>05</em> — ONDINE&rsquo;S</strong></a><a class="pn next" href="#/work/saratoga-jazz-festival"><span>Next project →</span><strong><em>07</em> — Saratoga Jazz Festival</strong></a></nav>
   </div>
 </article>
 
 <article class="case" id="case-saratoga-jazz-festival" hidden>
-  <div class="wrap">
-    <a class="back" href="#work">← All works</a>
+  <div class="wrap case-top">
+    <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
+      <div class="case-kicker"><span>N&ordm;07</span><span>Poster</span><span>02 Plates</span></div>
       <p class="case-no" aria-hidden="true">07</p>
+      <div class="case-intro">
+          <p class="case-abstract">A 2022 festival poster built from lines and geometry, turning musical instruments into an abstract, vibrant composition.</p>
+      </div>
       <h1>Saratoga <em>Jazz Festival</em></h1>
-      <p class="case-abstract">A 2022 festival poster built from lines and geometry, turning musical instruments into an abstract, vibrant composition.</p>
     </header>
-    <div class="figs">
-      <img class="reveal" src="assets/projects/7.1.png?v=original2" alt="Saratoga Jazz Festival — project overview" loading="lazy">
-      <img class="reveal" src="assets/projects/7.2.png?v=original2" alt="Saratoga Jazz Festival — final poster" loading="lazy">
-    </div>
+  </div>
+  <div class="figs">
+    <figure class="fig fig--tall is-center reveal">
+      <div class="fig-inner">
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/7.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Saratoga Jazz Festival — project overview"><img src="assets/projects/7.1.png?v=original2" alt="Saratoga Jazz Festival — project overview" width="2200" height="1979" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span><a class="fig-original" href="assets/projects/7.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+    <figure class="fig fig--tall fig--inset is-right reveal">
+      <div class="fig-inner">
+        <span class="fig-ghost" aria-hidden="true">02</span>
+        <span class="fig-side" aria-hidden="true">Saratoga Jazz Festival &middot; Portfolio Journal</span>
+        <div class="fig-plate">
+          <a class="fig-image" href="assets/projects/7.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Saratoga Jazz Festival — final poster"><img src="assets/projects/7.2.png?v=original2" alt="Saratoga Jazz Festival — final poster" width="2200" height="1979" loading="lazy" decoding="async"></a>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Final poster</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span><a class="fig-original" href="assets/projects/7.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap case-end">
     <nav class="pn-row" aria-label="More projects"><a class="pn prev" href="#/work/junbucha"><span>← Previous project</span><strong><em>06</em> — Junbucha</strong></a><a class="pn next" href="#work"><span>Back to</span><strong>All <em>works</em> ↑</strong></a></nav>
   </div>
 </article>
