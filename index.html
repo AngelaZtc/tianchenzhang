@@ -430,7 +430,13 @@ var pages=[], cur=0;
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 function pad(n){return (n<10?"0":"")+n;}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-function imgTag(p,b){return '<img class="board-img" src="assets/projects/'+b[0]+'.png?v=original3" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" decoding="async" draggable="false">';}
+function imgTag(p,b){
+ /* Desktop: the original PNG, exactly as before. Mobile/narrow only: a
+    1200px derivative (the originals run to 15600px and crash iOS Safari
+    when several decode at once), lazy so hidden pages don't load theirs. */
+ if(narrowMQ.matches) return '<img class="board-img" src="assets/projects/'+b[0]+'-m.svg" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" loading="lazy" decoding="async" draggable="false">';
+ return '<img class="board-img" src="assets/projects/'+b[0]+'.png?v=original3" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" decoding="async" draggable="false">';
+}
 function capTag(p,b){return '<div class="cap"><span class="tick" aria-hidden="true"></span><p>'+esc(b[1])+'</p>'+
  '<button class="b-x" data-zoom="assets/projects/'+b[0]+'.png?v=original3" data-cap="'+esc(p.plain+" — "+b[1])+'" aria-label="Enlarge: '+esc(b[1])+'">⤢</button></div>';}
 function runhead(l,r){return '<div class="runhead"><p>'+l+'</p><p class="rh-r">'+r+'</p></div>';}
@@ -567,6 +573,9 @@ function buildLeaf(i,full){
   clone.classList.remove("is-cur","is-prev","is-full","prev-in");
   clone.classList.add("no-anim","leaf-clone");
   clone.style.cssText+=";display:block;position:absolute;inset:auto;top:0;left:"+(-k*sw)+"px;width:"+W+"px;height:"+H+"px;border-radius:0";
+  /* mobile: leaf strips keep the page background/layout but no bitmap,
+     so a turn never re-decodes the plate a second (or fourteenth) time */
+  if(narrowMQ.matches) clone.querySelectorAll("img").forEach(function(im){im.removeAttribute("src");im.style.visibility="hidden";});
   var fShade=document.createElement("div"); fShade.className="strip-shade";
   front.appendChild(clone); front.appendChild(fShade);
   /* the back of the leaf is printed with the same page, mirrored strip by
@@ -640,7 +649,7 @@ function onSettle(i){
  document.title=(p.chapter&&p.id.indexOf("/work/")===0?p.chapter+" — ":"")+"Angela Zhang — Designer, Shanghai";
  try{history.replaceState(null,"",p.id?"#"+p.id:location.pathname+location.search);}catch(e){}
  /* decode only the neighbours, then build their leaves when the browser is idle */
- [i+1,i-1,i+2].forEach(function(k){
+ (narrowMQ.matches?[i+1,i-1]:[i+1,i-1,i+2]).forEach(function(k){
   if(pages[k]) pages[k].el.querySelectorAll("img").forEach(function(im){
    if(im.decode) im.decode().catch(function(){});
   });
