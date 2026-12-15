@@ -107,7 +107,8 @@ background:linear-gradient(270deg,rgba(43,32,16,.30),transparent)}
 /* shared page furniture */
 .runhead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:0 var(--gut);
 padding:19px 0 11px;border-bottom:1px solid var(--ink);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
-.runhead p{margin:0;white-space:nowrap}
+.runhead p{margin:0;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.runhead .rh-r{flex:none}
 .runhead .rh-r{color:var(--muted);margin-right:-.3em}
 .dark .runhead{border-color:rgba(206,177,137,.45)}
 .dark .runhead .rh-r{color:var(--champagne)}
@@ -315,9 +316,11 @@ font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
 .op-low{display:block;padding:24px 0 8px}
 .op-abs{font-size:19px;max-width:none}
 .op-meta{margin-top:24px}
-.plate-page .plates-stack{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
-.plates-stack .plate{flex:none}
-.plates-stack .plate img{height:auto;width:100%}
+.plate-page .plates-stack{flex:1;min-height:0;display:flex;flex-direction:column}
+.plates-stack>div{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.plates-stack .plate{flex:1;min-height:0}
+.plates-stack .plate img{height:100%;width:100%;object-fit:contain}
+.plates-stack .cap{flex:none}
 .plates-stack .cap{padding-top:10px}
 .cap p{font-size:16.5px}
 .text-page h2{font-size:40px;padding:26px 0 16px}
@@ -574,6 +577,7 @@ function buildLeaf(i,full){
   bClone.classList.remove("is-cur","is-prev","is-full","prev-in");
   bClone.classList.add("no-anim","leaf-clone");
   bClone.style.cssText+=";display:block;position:absolute;inset:auto;top:0;left:"+(W-k*sw)+"px;width:"+W+"px;height:"+H+"px;border-radius:0;transform:scaleX(-1);transform-origin:0 0";
+  bClone.querySelectorAll("img").forEach(function(im){im.removeAttribute("src");im.style.visibility="hidden";});
   var bShade=document.createElement("div"); bShade.className="strip-shade";
   back.appendChild(bClone); back.appendChild(bShade);
   strip.appendChild(front); strip.appendChild(back);
@@ -669,7 +673,7 @@ function beginTurn(to){
 function renderTurn(){ if(turn) curl(turn.L, turn.dir>0?turn.t:1-turn.t); }
 function endTurn(done){
  var to=turn?turn.to:cur, from=cur; turn=null; anim=null;
- if(done){ cur=to; show(cur,Math.abs(to-from)>1||from===0); onSettle(cur); } else show(cur);
+ if(done){ cur=to; show(cur,to>from); onSettle(cur); } else show(cur);
 }
 function animateTurn(target,dur,ease){
  if(!turn) return;
