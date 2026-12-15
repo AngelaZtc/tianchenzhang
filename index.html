@@ -143,109 +143,97 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(56px,8vw,96px);padding-top:24px;border-top:1px solid var(--line-dark);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
 .foot-base p{margin:0}
 
-/* ---------- case study: journal plates ---------- */
+/* ---------- case study: journal inner pages ---------- */
 .case{position:relative;overflow:clip;padding:0 0 clamp(80px,10vw,140px);color:#14120f;
-  background-color:#f4f2ec;
+  background-color:#e9e1d1;
   background-image:
-    repeating-linear-gradient(0deg,rgba(20,18,15,.018) 0 1px,transparent 1px 6px),
-    repeating-linear-gradient(90deg,rgba(20,18,15,.014) 0 1px,transparent 1px 6px),
-    radial-gradient(130% 70% at 50% 0%,#fcfbf7 0%,#f4f2ec 58%,#eee8dc 100%)}
-.case-top{position:relative;z-index:3;padding-top:clamp(22px,3vw,36px)}
+    repeating-linear-gradient(0deg,rgba(20,18,15,.022) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(90deg,rgba(20,18,15,.016) 0 1px,transparent 1px 6px),
+    radial-gradient(130% 60% at 50% 0%,#f2ecdf 0%,#e9e1d1 58%,#e2d8c4 100%)}
+.case-top{padding-top:clamp(22px,3vw,36px)}
 .case-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:3px solid #14120f;border-bottom:1px solid #14120f;padding:5px 0;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
 .case-topbar p{margin:0;white-space:nowrap}
 .case-topbar .case-journal{color:var(--red)}
 .back{color:var(--muted);display:inline-flex;min-height:44px;align-items:center;transition:color .3s}
 .back:hover{color:var(--red)}
-.case-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);grid-template-areas:"kicker kicker" "number intro" "title title";column-gap:clamp(40px,7vw,110px);margin:clamp(26px,4vw,52px) 0 0}
-.case-kicker{grid-area:kicker;display:flex;justify-content:space-between;gap:20px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:#8a7c66}
+
+/* article opening — title and abstract sit clear of the plates, nothing overlaps */
+.case-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,420px);grid-template-areas:"kicker kicker" "title intro";column-gap:clamp(48px,7vw,104px);align-items:end;margin:clamp(34px,4.5vw,58px) 0 clamp(48px,6vw,76px)}
+.case-kicker{grid-area:kicker;display:flex;justify-content:space-between;gap:20px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:#7d6f58;border-bottom:1px solid rgba(20,18,15,.3);padding-bottom:14px;margin-bottom:clamp(32px,4vw,52px)}
 .case-kicker span:first-child{color:var(--red)}
-.case-no{grid-area:number;align-self:end;font-family:var(--display);font-weight:400;font-size:clamp(132px,16vw,232px);line-height:.76;color:transparent;-webkit-text-stroke:1px #b39468;margin:clamp(24px,4vw,52px) 0 0}
-.case-intro{grid-area:intro;align-self:end;padding-bottom:4px}
-.case-abstract{font-family:var(--serif);font-size:clamp(25px,2.5vw,36px);line-height:1.32;color:#4f483d;margin:0;max-width:22em}
-.case-note{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:20px 0 0;font-weight:500;line-height:1.7}
-.case-video{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--gold);min-height:44px;transition:color .3s,border-color .3s}
-.case-video:hover{color:var(--red);border-color:var(--red)}
-.case-head h1{grid-area:title;position:relative;z-index:4;font-family:var(--serif);font-weight:400;font-size:clamp(76px,10.5vw,164px);line-height:.86;letter-spacing:-.018em;margin:clamp(30px,4.5vw,64px) 0 -.21em;max-width:10.5em}
+.case-head h1{grid-area:title;font-family:var(--serif);font-weight:400;font-size:clamp(64px,8vw,118px);line-height:.96;letter-spacing:-.015em;margin:0;max-width:9em}
 .case-head h1 em{font-style:italic;font-weight:300;color:var(--gold)}
-.figs{position:relative;z-index:1}
-.fig{--plate:86%;margin:0;position:relative}
-.fig + .fig{margin-top:clamp(78px,10vw,152px)}
-.fig-inner{position:relative;max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
-.fig--bleed .fig-inner{max-width:none;padding:0}
-.fig-plate{position:relative;z-index:1;width:var(--plate)}
-.fig--bleed .fig-plate{width:100%}
-.fig--wide{--plate:91%}
-.fig--inset{--plate:76%}
-.fig--center{--plate:84%}
-.fig--tall{--plate:min(78%,980px)}
-.fig--tall.fig--inset{--plate:min(72%,900px)}
-.is-left .fig-plate{margin-right:auto}
-.is-right .fig-plate{margin-left:auto}
-.is-center .fig-plate{margin-inline:auto}
-.fig-image{display:block;background:#fff}
-.fig--plate .fig-image,.fig--tall .fig-image{padding:clamp(6px,1vw,12px);background:#fbfaf6;border:1px solid #14120f;outline:1px solid rgba(20,18,15,.34);outline-offset:6px}
-.fig--bleed .fig-image{border-block:1px solid #14120f}
+.case-intro{grid-area:intro;border-left:1px solid rgba(20,18,15,.3);padding-left:clamp(22px,2.5vw,34px);padding-bottom:6px}
+.case-abstract{font-family:var(--serif);font-size:clamp(23px,2.2vw,30px);line-height:1.38;color:#4f483d;margin:0;max-width:21em}
+.case-note{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:20px 0 0;font-weight:500;line-height:1.8}
+.case-video{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--gold);min-height:44px;transition:color .3s,border-color .3s}
+.case-video:hover{color:var(--red);border-color:var(--red)}
+
+/* plates — one ivory journal page per image, all on the same grid */
+.figs{padding:0 clamp(20px,5vw,72px)}
+.plates-head{max-width:1216px;margin:0 auto clamp(28px,4vw,44px);display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:3px solid #14120f;padding-bottom:12px}
+.plates-head h2{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,34px);letter-spacing:.14em;text-transform:uppercase;margin:0;line-height:1}
+.plates-head h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--gold);font-size:1.12em}
+.plates-head p{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);font-weight:500;margin:0;white-space:nowrap}
+.fig{margin:0}
+.fig + .fig{margin-top:clamp(44px,6vw,76px)}
+.fig-inner{--sheet-pad:clamp(24px,4vw,56px);max-width:1216px;margin:0 auto;background:#fbf9f3;border:1px solid #d5c9ae;box-shadow:0 16px 40px rgba(20,18,15,.08);padding:clamp(20px,3vw,36px) var(--sheet-pad) clamp(22px,3vw,38px)}
+.plate-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:#8a7c66;border-bottom:1px solid #14120f;box-shadow:0 4px 0 -3px rgba(20,18,15,.55);padding-bottom:12px;margin-bottom:clamp(22px,3vw,34px);white-space:nowrap}
+.plate-head .plate-project{font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:.04em;text-transform:none;color:#6e6353;font-weight:400}
+.plate-head .plate-folio{color:var(--gold)}
+.fig-image{border:1px solid #2a251d;background:#fff;line-height:0}
 .fig img{width:100%;height:auto;background:#fff}
-.fig-ghost{position:absolute;z-index:2;top:-.34em;font-family:var(--display);font-size:clamp(104px,12vw,184px);line-height:.78;color:transparent;-webkit-text-stroke:1px rgba(169,135,79,.74);pointer-events:none}
-.is-left .fig-ghost,.is-center .fig-ghost{right:clamp(20px,5vw,72px)}
-.is-right .fig-ghost{left:clamp(20px,5vw,72px)}
-.fig-side{position:absolute;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.36em;text-transform:uppercase;color:#9c8f78;white-space:nowrap;font-weight:500}
-.is-left .fig-side{right:24px}
-.is-right .fig-side{left:24px;transform:translateY(-50%) rotate(180deg)}
-.fig figcaption{display:flex;align-items:center;gap:14px;margin-top:24px;min-height:44px}
-.fig--bleed figcaption{max-width:1360px;margin:24px auto 0;padding:0 clamp(20px,5vw,72px)}
+/* the opening plate runs to the edges of its page; every plate after it keeps the page margins */
+.fig.is-hero:not(.fig--tall) .fig-inner{padding-left:0;padding-right:0}
+.fig.is-hero:not(.fig--tall) .plate-head{margin-left:var(--sheet-pad);margin-right:var(--sheet-pad)}
+.fig.is-hero:not(.fig--tall) .fig-image{border-left:0;border-right:0}
+.fig.is-hero:not(.fig--tall) figcaption{margin-left:var(--sheet-pad);margin-right:var(--sheet-pad)}
+/* near-square boards sit centred at a comfortable reading width */
+.fig--tall .fig-image{max-width:860px;margin:0 auto}
+.fig figcaption{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);min-height:44px}
 .fig-no{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--red);font-weight:500;white-space:nowrap}
-.fig-cap{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.1;color:#4f483d;white-space:nowrap}
+.fig-cap{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.15;color:#4f483d}
 .fig-leader{flex:1;border-bottom:1px dotted #b3a888;min-width:24px;transform:translateY(2px)}
-.fig-page{font-family:var(--display);font-size:16px;color:var(--gold);white-space:nowrap}
-.fig-original{display:inline-flex;align-items:center;min-height:44px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#6e6353;white-space:nowrap;transition:color .3s}
-.fig-original:hover{color:var(--red)}
-.case-end{margin-top:clamp(80px,10vw,140px)}
+.fig-page{font-family:var(--display);font-size:15px;color:var(--gold);white-space:nowrap}
+
+.case-end{margin-top:clamp(72px,9vw,120px)}
 .pn-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:3px solid #14120f;box-shadow:0 -5px 0 -4px #14120f;padding-top:34px}
 .pn{display:block;min-height:76px}
-.pn span{display:block;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;font-weight:500}
+.pn span{display:block;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#8a7c66;margin-bottom:12px;font-weight:500}
 .pn strong{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,48px);line-height:1.05;transition:color .3s}
 .pn strong em{font-style:italic;font-weight:300;color:var(--gold)}
 .pn:hover strong{color:var(--red)}
 .pn.next{text-align:right}
-@media (max-width:980px){
-  .case-head{grid-template-columns:minmax(0,.82fr) minmax(300px,1fr);column-gap:44px}
-  .fig--wide{--plate:94%}
-  .fig--inset{--plate:84%}
-  .fig--center{--plate:90%}
-  .fig--tall{--plate:min(86%,980px)}
-  .fig--tall.fig--inset{--plate:min(82%,900px)}
-  .fig-side{display:none}
+
+@media (max-width:860px){
+  .case-head{display:block}
+  .case-intro{border-left:0;border-top:1px solid rgba(20,18,15,.3);padding:22px 0 0;margin-top:28px}
+  .case-abstract{max-width:26em}
 }
 @media (max-width:680px){
   .case{padding-bottom:76px}
   .case-top{padding-top:18px}
   .case-topbar{gap:14px;padding:2px 0;font-size:9px;letter-spacing:.2em}
   .case-topbar .case-journal{display:none}
-  .case-head{display:block;margin-top:24px}
-  .case-kicker{gap:12px;font-size:9px;letter-spacing:.2em}
-  .case-no{font-size:104px;margin:28px 0 0}
-  .case-intro{margin-top:18px;padding-bottom:0}
-  .case-abstract{font-size:24px;line-height:1.34;max-width:19em}
+  .case-head{margin:26px 0 44px}
+  .case-kicker{gap:12px;font-size:9px;letter-spacing:.2em;padding-bottom:12px;margin-bottom:28px}
+  .case-head h1{font-size:clamp(52px,14.5vw,68px);line-height:1}
+  .case-intro{margin-top:24px;padding-top:20px}
+  .case-abstract{font-size:23px;line-height:1.4}
   .case-note{font-size:9.5px;letter-spacing:.18em}
-  .case-head h1{font-size:clamp(56px,15.5vw,72px);line-height:.9;margin:34px 0 -.18em;max-width:none}
-  .fig + .fig{margin-top:72px}
-  .fig-inner{padding:0 16px}
-  .fig--bleed .fig-inner{padding:0}
-  .fig--wide,.fig--center,.fig--tall{--plate:100%}
-  .fig--inset,.fig--tall.fig--inset{--plate:92%}
-  .fig--plate .fig-image,.fig--tall .fig-image{padding:6px;outline-offset:4px}
-  .fig-ghost{font-size:82px;top:-38px}
-  .is-left .fig-ghost,.is-center .fig-ghost{right:16px}
-  .is-right .fig-ghost{left:16px}
-  .fig figcaption{flex-wrap:wrap;gap:2px 12px;margin-top:18px}
-  .fig--bleed figcaption{margin-top:18px;padding:0 16px}
+  .figs{padding:0 14px}
+  .plates-head{margin-bottom:24px;padding-bottom:10px}
+  .plates-head p{font-size:9px;letter-spacing:.22em}
+  .fig + .fig{margin-top:36px}
+  .fig-inner{--sheet-pad:14px;padding:16px var(--sheet-pad) 18px}
+  .plate-head{font-size:8.5px;letter-spacing:.18em;gap:12px;padding-bottom:10px;margin-bottom:16px}
+  .plate-head .plate-name,.plate-head .plate-project{display:none}
+  .fig figcaption{flex-wrap:wrap;gap:4px 12px;margin-top:14px;padding-top:12px}
   .fig-no{font-size:9.5px;letter-spacing:.22em}
-  .fig-cap{flex:1 1 auto;white-space:normal;font-size:19px}
+  .fig-cap{flex:1 1 auto;font-size:19px}
   .fig-leader{display:none}
-  .fig-page{font-size:15px}
-  .fig-original{margin-left:auto;font-size:9px;letter-spacing:.2em}
-  .case-end{margin-top:76px}
+  .fig-page{font-size:14px}
+  .case-end{margin-top:64px}
   .pn-row{padding-top:28px}
   .pn{min-height:68px}
 }
@@ -411,81 +399,84 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
     <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
       <div class="case-kicker"><span>N&ordm;01</span><span>UI/UX &middot; App</span><span>08 Plates</span></div>
-      <p class="case-no" aria-hidden="true">01</p>
+      <h1>Beauty <em>Isle</em></h1>
       <div class="case-intro">
           <p class="case-abstract">A beauty app concept that identifies the cosmetics in any makeup look from a single photo, and lets you buy the exact products.</p>
           <a class="case-video" href="https://youtu.be/dBB4xLm3-NM" target="_blank" rel="noopener">Watch the project video <span aria-hidden="true">↗</span></a>
       </div>
-      <h1>Beauty <em>Isle</em></h1>
     </header>
   </div>
   <div class="figs">
-    <figure class="fig fig--bleed reveal">
+    <div class="plates-head"><h2>The <em>Plates</em></h2><p>08 Figures</p></div>
+    <figure class="fig fig--bleed reveal is-hero">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Beauty Isle</span><span class="plate-folio">p. 01</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/1.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — project overview"><img src="assets/projects/1.1.png?v=original2" alt="Beauty Isle — project overview" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 08</span><a class="fig-original" href="assets/projects/1.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/1.1.png?v=original3" alt="Beauty Isle — project overview" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 08</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--wide is-right reveal">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Beauty Isle</span><span class="plate-folio">p. 02</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/1.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — user personas"><img src="assets/projects/1.2.png?v=original2" alt="Beauty Isle — user personas" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">User personas</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 08</span><a class="fig-original" href="assets/projects/1.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/1.2.png?v=original3" alt="Beauty Isle — user personas" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">User personas</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 08</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--inset is-left reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">03</span>
-        <span class="fig-side" aria-hidden="true">Beauty Isle &middot; Portfolio Journal</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Beauty Isle</span><span class="plate-folio">p. 03</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/1.3.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — style guide and logo"><img src="assets/projects/1.3.png?v=original2" alt="Beauty Isle — style guide and logo" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Style guide and logo</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 08</span><a class="fig-original" href="assets/projects/1.3.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/1.3.png?v=original3" alt="Beauty Isle — style guide and logo" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Style guide and logo</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 08</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--bleed reveal">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Beauty Isle</span><span class="plate-folio">p. 04</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/1.4.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — brand applications"><img src="assets/projects/1.4.png?v=original2" alt="Beauty Isle — brand applications" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Brand applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 08</span><a class="fig-original" href="assets/projects/1.4.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/1.4.png?v=original3" alt="Beauty Isle — brand applications" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Brand applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 08</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--center is-center reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">05</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Beauty Isle</span><span class="plate-folio">p. 05</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/1.5.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — app screens"><img src="assets/projects/1.5.png?v=original2" alt="Beauty Isle — app screens" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 05</span><span class="fig-cap">App screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 05 / 08</span><a class="fig-original" href="assets/projects/1.5.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/1.5.png?v=original3" alt="Beauty Isle — app screens" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 05</span><span class="fig-cap">App screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 05 / 08</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--inset is-right reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">06</span>
-        <span class="fig-side" aria-hidden="true">Beauty Isle &middot; Portfolio Journal</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Beauty Isle</span><span class="plate-folio">p. 06</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/1.6.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — makeup identification screens"><img src="assets/projects/1.6.png?v=original2" alt="Beauty Isle — makeup identification screens" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 06</span><span class="fig-cap">Makeup identification screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 06 / 08</span><a class="fig-original" href="assets/projects/1.6.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/1.6.png?v=original3" alt="Beauty Isle — makeup identification screens" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 06</span><span class="fig-cap">Makeup identification screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 06 / 08</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--wide is-left reveal">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Beauty Isle</span><span class="plate-folio">p. 07</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/1.7.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — feed and detail screens"><img src="assets/projects/1.7.png?v=original2" alt="Beauty Isle — feed and detail screens" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 07</span><span class="fig-cap">Feed and detail screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 07 / 08</span><a class="fig-original" href="assets/projects/1.7.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/1.7.png?v=original3" alt="Beauty Isle — feed and detail screens" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 07</span><span class="fig-cap">Feed and detail screens</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 07 / 08</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--bleed reveal">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Beauty Isle</span><span class="plate-folio">p. 08</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/1.8.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Beauty Isle — settings screen"><img src="assets/projects/1.8.png?v=original2" alt="Beauty Isle — settings screen" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 08</span><span class="fig-cap">Settings screen</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 08 / 08</span><a class="fig-original" href="assets/projects/1.8.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/1.8.png?v=original3" alt="Beauty Isle — settings screen" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 08</span><span class="fig-cap">Settings screen</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 08 / 08</span></figcaption>
         </div>
       </div>
     </figure>
@@ -500,29 +491,30 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
     <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
       <div class="case-kicker"><span>N&ordm;02</span><span>Web &middot; Calligraphy</span><span>02 Plates</span></div>
-      <p class="case-no" aria-hidden="true">02</p>
+      <h1>Words <em>in Ink</em></h1>
       <div class="case-intro">
           <p class="case-abstract">A website introducing the styles and history of traditional Chinese calligraphy, designed in the black-and-white language of ink.</p>
           <a class="case-video" href="https://youtu.be/RzzO5zG8pc" target="_blank" rel="noopener">Watch the project video <span aria-hidden="true">↗</span></a>
       </div>
-      <h1>Words <em>in Ink</em></h1>
     </header>
   </div>
   <div class="figs">
-    <figure class="fig fig--bleed reveal">
+    <div class="plates-head"><h2>The <em>Plates</em></h2><p>02 Figures</p></div>
+    <figure class="fig fig--bleed reveal is-hero">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Words in Ink</span><span class="plate-folio">p. 01</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/2.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Words in Ink — project overview"><img src="assets/projects/2.1.png?v=original2" alt="Words in Ink — project overview" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span><a class="fig-original" href="assets/projects/2.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/2.1.png?v=original3" alt="Words in Ink — project overview" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--wide is-right reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">02</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Words in Ink</span><span class="plate-folio">p. 02</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/2.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Words in Ink — website pages"><img src="assets/projects/2.2.png?v=original2" alt="Words in Ink — website pages" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Website pages</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span><a class="fig-original" href="assets/projects/2.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/2.2.png?v=original3" alt="Words in Ink — website pages" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Website pages</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span></figcaption>
         </div>
       </div>
     </figure>
@@ -537,54 +529,56 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
     <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
       <div class="case-kicker"><span>N&ordm;03</span><span>Brand &amp; Web</span><span>05 Plates</span></div>
-      <p class="case-no" aria-hidden="true">03</p>
+      <h1>Roose<em>wood</em></h1>
       <div class="case-intro">
           <p class="case-abstract">A research-led brand and website for Rosewood, a DIY ice cream experience built around rose and wood.</p>
       </div>
-      <h1>Roose<em>wood</em></h1>
     </header>
   </div>
   <div class="figs">
-    <figure class="fig fig--bleed reveal">
+    <div class="plates-head"><h2>The <em>Plates</em></h2><p>05 Figures</p></div>
+    <figure class="fig fig--bleed reveal is-hero">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Roosewood</span><span class="plate-folio">p. 01</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/3.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — project overview"><img src="assets/projects/3.1.png?v=original2" alt="Roosewood — project overview" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 05</span><a class="fig-original" href="assets/projects/3.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/3.1.png?v=original3" alt="Roosewood — project overview" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 05</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--inset is-left reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">02</span>
-        <span class="fig-side" aria-hidden="true">Roosewood &middot; Portfolio Journal</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Roosewood</span><span class="plate-folio">p. 02</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/3.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — market research"><img src="assets/projects/3.2.png?v=original2" alt="Roosewood — market research" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Market research</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 05</span><a class="fig-original" href="assets/projects/3.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/3.2.png?v=original3" alt="Roosewood — market research" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Market research</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 05</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--wide is-right reveal">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Roosewood</span><span class="plate-folio">p. 03</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/3.3.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — research report"><img src="assets/projects/3.3.png?v=original2" alt="Roosewood — research report" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Research report</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 05</span><a class="fig-original" href="assets/projects/3.3.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/3.3.png?v=original3" alt="Roosewood — research report" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Research report</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 05</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--inset is-right reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">04</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Roosewood</span><span class="plate-folio">p. 04</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/3.4.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — survey findings"><img src="assets/projects/3.4.png?v=original2" alt="Roosewood — survey findings" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Survey findings</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 05</span><a class="fig-original" href="assets/projects/3.4.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/3.4.png?v=original3" alt="Roosewood — survey findings" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Survey findings</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 05</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--bleed reveal">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Roosewood</span><span class="plate-folio">p. 05</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/3.5.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Roosewood — website design"><img src="assets/projects/3.5.png?v=original2" alt="Roosewood — website design" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 05</span><span class="fig-cap">Website design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 05 / 05</span><a class="fig-original" href="assets/projects/3.5.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/3.5.png?v=original3" alt="Roosewood — website design" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 05</span><span class="fig-cap">Website design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 05 / 05</span></figcaption>
         </div>
       </div>
     </figure>
@@ -599,45 +593,47 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
     <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
       <div class="case-kicker"><span>N&ordm;04</span><span>Brand Identity</span><span>04 Plates</span></div>
-      <p class="case-no" aria-hidden="true">04</p>
+      <h1>Tama<em>rind</em></h1>
       <div class="case-intro">
           <p class="case-abstract">A complete identity system for an Ann Arbor bulk-foods brand, built on a trio of tamarind pods and colours drawn from nature.</p>
       </div>
-      <h1>Tama<em>rind</em></h1>
     </header>
   </div>
   <div class="figs">
-    <figure class="fig fig--bleed reveal">
+    <div class="plates-head"><h2>The <em>Plates</em></h2><p>04 Figures</p></div>
+    <figure class="fig fig--bleed reveal is-hero">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Tamarind</span><span class="plate-folio">p. 01</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/4.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Tamarind — mark design"><img src="assets/projects/4.1.png?v=original2" alt="Tamarind — mark design" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Mark design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 04</span><a class="fig-original" href="assets/projects/4.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/4.1.png?v=original3" alt="Tamarind — mark design" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Mark design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 04</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--wide is-right reveal">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Tamarind</span><span class="plate-folio">p. 02</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/4.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Tamarind — typeface and logotype"><img src="assets/projects/4.2.png?v=original2" alt="Tamarind — typeface and logotype" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Typeface and logotype</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 04</span><a class="fig-original" href="assets/projects/4.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/4.2.png?v=original3" alt="Tamarind — typeface and logotype" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Typeface and logotype</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 04</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--inset is-left reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">03</span>
-        <span class="fig-side" aria-hidden="true">Tamarind &middot; Portfolio Journal</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Tamarind</span><span class="plate-folio">p. 03</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/4.3.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Tamarind — logo variations"><img src="assets/projects/4.3.png?v=original2" alt="Tamarind — logo variations" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Logo variations</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 04</span><a class="fig-original" href="assets/projects/4.3.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/4.3.png?v=original3" alt="Tamarind — logo variations" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 03</span><span class="fig-cap">Logo variations</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 03 / 04</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--bleed reveal">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Tamarind</span><span class="plate-folio">p. 04</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/4.4.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Tamarind — applications"><img src="assets/projects/4.4.png?v=original2" alt="Tamarind — applications" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 04</span><a class="fig-original" href="assets/projects/4.4.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/4.4.png?v=original3" alt="Tamarind — applications" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 04</span><span class="fig-cap">Applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 04 / 04</span></figcaption>
         </div>
       </div>
     </figure>
@@ -652,29 +648,30 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
     <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
       <div class="case-kicker"><span>N&ordm;05</span><span>Packaging</span><span>02 Plates</span></div>
-      <p class="case-no" aria-hidden="true">05</p>
+      <h1>ONDINE&rsquo;S</h1>
       <div class="case-intro">
           <p class="case-abstract">Packaging for a handmade lemonade brand: bottle tags and paper bags in a clean, delicate aesthetic.</p>
           <p class="case-note">Honorable Mention, Student Juried Exhibition, Schick Art Gallery, 2022</p>
       </div>
-      <h1>ONDINE&rsquo;S</h1>
     </header>
   </div>
   <div class="figs">
-    <figure class="fig fig--bleed reveal">
+    <div class="plates-head"><h2>The <em>Plates</em></h2><p>02 Figures</p></div>
+    <figure class="fig fig--bleed reveal is-hero">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">ONDINE’S</span><span class="plate-folio">p. 01</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/5.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: ONDINE&#x27;S — paper bag design"><img src="assets/projects/5.1.png?v=original2" alt="ONDINE&#x27;S — paper bag design" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Paper bag design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span><a class="fig-original" href="assets/projects/5.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/5.1.png?v=original3" alt="ONDINE&#x27;S — paper bag design" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Paper bag design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--plate fig--wide is-left reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">02</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">ONDINE’S</span><span class="plate-folio">p. 02</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/5.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: ONDINE&#x27;S — bottle tags and final packaging"><img src="assets/projects/5.2.png?v=original2" alt="ONDINE&#x27;S — bottle tags and final packaging" width="2200" height="989" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Bottle tags and final packaging</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span><a class="fig-original" href="assets/projects/5.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/5.2.png?v=original3" alt="ONDINE&#x27;S — bottle tags and final packaging" width="2200" height="989" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Bottle tags and final packaging</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span></figcaption>
         </div>
       </div>
     </figure>
@@ -689,29 +686,29 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
     <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
       <div class="case-kicker"><span>N&ordm;06</span><span>Brand Redesign</span><span>02 Plates</span></div>
-      <p class="case-no" aria-hidden="true">06</p>
+      <h1>Jun<em>bucha</em></h1>
       <div class="case-intro">
           <p class="case-abstract">A full rebrand of a small-batch kombucha label, from the J-and-leaf mark to packaging, web and merchandise.</p>
       </div>
-      <h1>Jun<em>bucha</em></h1>
     </header>
   </div>
   <div class="figs">
-    <figure class="fig fig--tall is-center reveal">
+    <div class="plates-head"><h2>The <em>Plates</em></h2><p>02 Figures</p></div>
+    <figure class="fig fig--tall is-center reveal is-hero">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Junbucha</span><span class="plate-folio">p. 01</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/6.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Junbucha — logo design"><img src="assets/projects/6.1.png?v=original2" alt="Junbucha — logo design" width="2200" height="1979" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Logo design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span><a class="fig-original" href="assets/projects/6.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/6.1.png?v=original3" alt="Junbucha — logo design" width="2200" height="1979" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Logo design</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--tall fig--inset is-left reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">02</span>
-        <span class="fig-side" aria-hidden="true">Junbucha &middot; Portfolio Journal</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Junbucha</span><span class="plate-folio">p. 02</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/6.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Junbucha — brand applications"><img src="assets/projects/6.2.png?v=original2" alt="Junbucha — brand applications" width="2200" height="1979" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Brand applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span><a class="fig-original" href="assets/projects/6.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/6.2.png?v=original3" alt="Junbucha — brand applications" width="2200" height="1979" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Brand applications</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span></figcaption>
         </div>
       </div>
     </figure>
@@ -726,29 +723,29 @@ footer{background:var(--ink);color:#f1e9da;padding:clamp(80px,11vw,150px) 0 40px
     <div class="case-topbar"><a class="back" href="#work">← All works</a><p class="case-journal">Portfolio Journal &middot; Vol. 01</p><p>Selected Works</p></div>
     <header class="case-head">
       <div class="case-kicker"><span>N&ordm;07</span><span>Poster</span><span>02 Plates</span></div>
-      <p class="case-no" aria-hidden="true">07</p>
+      <h1>Saratoga <em>Jazz Festival</em></h1>
       <div class="case-intro">
           <p class="case-abstract">A 2022 festival poster built from lines and geometry, turning musical instruments into an abstract, vibrant composition.</p>
       </div>
-      <h1>Saratoga <em>Jazz Festival</em></h1>
     </header>
   </div>
   <div class="figs">
-    <figure class="fig fig--tall is-center reveal">
+    <div class="plates-head"><h2>The <em>Plates</em></h2><p>02 Figures</p></div>
+    <figure class="fig fig--tall is-center reveal is-hero">
       <div class="fig-inner">
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Saratoga Jazz Festival</span><span class="plate-folio">p. 01</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/7.1.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Saratoga Jazz Festival — project overview"><img src="assets/projects/7.1.png?v=original2" alt="Saratoga Jazz Festival — project overview" width="2200" height="1979" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span><a class="fig-original" href="assets/projects/7.1.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/7.1.png?v=original3" alt="Saratoga Jazz Festival — project overview" width="2200" height="1979" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 01</span><span class="fig-cap">Project overview</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 01 / 02</span></figcaption>
         </div>
       </div>
     </figure>
     <figure class="fig fig--tall fig--inset is-right reveal">
       <div class="fig-inner">
-        <span class="fig-ghost" aria-hidden="true">02</span>
-        <span class="fig-side" aria-hidden="true">Saratoga Jazz Festival &middot; Portfolio Journal</span>
+        <div class="plate-head" aria-hidden="true"><span><span class="plate-name">Angela Zhang &middot; </span>Portfolio Journal &middot; Vol. 01</span><span class="plate-project">Saratoga Jazz Festival</span><span class="plate-folio">p. 02</span></div>
         <div class="fig-plate">
-          <a class="fig-image" href="assets/projects/7.2.png?v=original2" target="_blank" rel="noopener" aria-label="Open original image: Saratoga Jazz Festival — final poster"><img src="assets/projects/7.2.png?v=original2" alt="Saratoga Jazz Festival — final poster" width="2200" height="1979" loading="lazy" decoding="async"></a>
-          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Final poster</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span><a class="fig-original" href="assets/projects/7.2.png?v=original2" target="_blank" rel="noopener">Original <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="fig-image"><img src="assets/projects/7.2.png?v=original3" alt="Saratoga Jazz Festival — final poster" width="2200" height="1979" loading="lazy" decoding="async"></div>
+          <figcaption><span class="fig-no">Fig. 02</span><span class="fig-cap">Final poster</span><span class="fig-leader" aria-hidden="true"></span><span class="fig-page">p. 02 / 02</span></figcaption>
         </div>
       </div>
     </figure>
