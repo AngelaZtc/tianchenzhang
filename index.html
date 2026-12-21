@@ -540,6 +540,25 @@ body{line-height:1.5}
 .bp-block:last-child{padding-bottom:14px}
 .bp-lab{font-size:var(--m-label);letter-spacing:.24em;gap:10px;margin:0 0 8px}
 .bp-block p{font-size:18px;line-height:1.45}
+/* rotated plates: one landscape board fills the portrait page, turned
+   90deg — the reader turns the phone sideways to view it upright */
+.plate-page.rot{position:relative;overflow:hidden}
+.rot-in{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;
+transform:translate(-50%,-50%) rotate(90deg);display:flex;flex-direction:column}
+.rot-in .runhead{padding-top:16px}
+.rot-in .plate{flex:1;min-height:0}
+.rot-in .cap{padding-top:10px}
+.rot-in .folio{padding-bottom:10px}
+.rot-hint{position:absolute;right:14px;bottom:12px;z-index:5;font-size:9px;
+letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--muted);
+opacity:.65;pointer-events:none}
+.dark .rot-hint{color:var(--champagne)}
+}
+/* phone turned sideways: the plate sits upright again (larger phones
+   cross into the desktop layout instead, which is already upright) */
+@media (orientation:landscape) and (max-height:500px){
+.rot-in{width:100cqw;height:100cqh;transform:translate(-50%,-50%)}
+.rot-hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){
 .masthead .l1>span,.masthead .l2>span,.flow-lines svg,.cover-sheen,.dark .cover-issue{animation:none}
@@ -636,11 +655,12 @@ function pad(n){return (n<10?"0":"")+n;}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function deskSrc(b){ /* desktop HD re-export (-v3, 2400px); posters already -v2 HD */
  return "assets/projects2/"+b[0]+(b[0].indexOf("-v2")>=0?"":"-v3")+".svg"; }
-function imgTag(p,b){
+function imgTag(p,b,rot){
  /* Mobile/narrow: the existing 1080px derivative, unchanged (Zhang: HD
-    enough, keep the weight). Desktop: 2400px -v3. Both lazy so hidden
-    pages don't load theirs; onSettle preloads only the next page. */
- if(narrowMQ.matches) return '<img class="board-img" src="assets/projects2/'+b[0]+'-m.svg" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" loading="lazy" decoding="async" draggable="false">';
+    enough, keep the weight). Rotated full-screen mobile plates use the
+    2400px desktop file instead (displayed ~2x larger; lazy + next-page
+    preload keeps the weight in check). Desktop: 2400px -v3. */
+ if(narrowMQ.matches&&!rot) return '<img class="board-img" src="assets/projects2/'+b[0]+'-m.svg" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" loading="lazy" decoding="async" draggable="false">';
  return '<img class="board-img" src="'+deskSrc(b)+'" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" loading="lazy" decoding="async" draggable="false">';
 }
 function capTag(p,b){return '<div class="cap"><span class="tick" aria-hidden="true"></span><p>'+esc(b[1])+'</p>'+
@@ -747,8 +767,9 @@ function buildPages(narrow){
   }
   /* plates — every board complete, printed to the trim */
   var groups=[], i;
-  if(narrow&&!p.tall){ for(i=0;i<p.boards.length;i+=2) groups.push(p.boards.slice(i,i+2)); }
-  else p.boards.forEach(function(b){groups.push([b]);});
+  /* phone: one landscape board per page, rotated to fill the screen
+     (Zhang 2026-12-21 — was two stacked boards per page) */
+  p.boards.forEach(function(b){groups.push([b]);});
   var offset=0;
   groups.forEach(function(g){
    var start=offset; offset+=g.length; var html;
@@ -758,16 +779,17 @@ function buildPages(narrow){
     html='<div class="plate-page tall"><div class="tall-side"><p class="ts-proj">'+esc(p.plain)+'</p>'+
      '<p class="ts-plate">'+label+'</p><div class="spacer"></div>'+capTag(p,g[0])+folio()+
      '</div><figure class="plate">'+imgTag(p,g[0])+'</figure></div>';
-   }else if(g.length>1){
-    html='<div class="plate-page">'+runhead(esc(p.plain),label)+'<div class="plates-stack">'+
-     g.map(function(b){return '<div><figure class="plate">'+imgTag(p,b)+'</figure>'+capTag(p,b)+'</div>';}).join("")+
-     '</div>'+folio()+'</div>';
+   }else if(narrow){
+    /* whole page furniture rotates with the board: turn the phone
+       sideways and runhead, caption and folio read upright */
+    html='<div class="plate-page rot"><div class="rot-in">'+runhead(esc(p.plain),label)+
+     '<figure class="plate">'+imgTag(p,g[0],true)+'</figure>'+capTag(p,g[0])+folio()+
+     '</div><span class="rot-hint" aria-hidden="true">Turn phone</span></div>';
    }else{
     html='<div class="plate-page">'+runhead(esc(p.plain),label)+
      '<figure class="plate">'+imgTag(p,g[0])+'</figure>'+capTag(p,g[0])+folio()+'</div>';
    }
-   /* one board to a page: the page IS the board's background, edge to edge.
-      Two stacked boards (phone) sit on the project's own paper. */
+   /* one board to a page: the page IS the board's background, edge to edge. */
    list.push({id:"/work/"+p.slug+"/"+(start+1),chapter:p.plain,dark:!!p.dark,glow:p.glow,
     bg:g.length>1?p.plate:(g[0][2]||p.plate), deep:g.length===1&&g[0][3]==="deep",
     keys:g.map(function(b,k){return "/work/"+p.slug+"/"+(start+k+1);}),html:html});
