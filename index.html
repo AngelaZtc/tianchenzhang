@@ -237,6 +237,10 @@ padding-bottom:13px;border-bottom:1px solid var(--ink)}
 
 /* ---------- text pages ---------- */
 .text-page{height:100%;display:flex;flex-direction:column}
+/* long back-matter scrolls inside the page; flip only at its edges */
+.text-page,.contact-page,.contents,.opener{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.text-page::-webkit-scrollbar,.contact-page::-webkit-scrollbar,.contents::-webkit-scrollbar,.opener::-webkit-scrollbar{display:none}
+.text-page .rows,.text-page .about-cols,.contact-page .contact-mid{flex:1 0 auto}
 .text-page h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.7cqw,68px);line-height:1;margin:0 var(--gut);padding:4.2vh 0 3.2vh}
 .text-page h2 em{font-style:italic;color:var(--gold);font-weight:300}
 .dark h2 em{color:var(--champagne)}
@@ -784,6 +788,9 @@ function step(dir){ goTo(cur+dir); }
    stays locked until it has been quiet for a beat — so trackpad inertia
    can never carry the reader a second page. */
 var wheelAcc=0, wheelDir=0, wheelLock=false, wheelQuiet=0, lastWheel=0;
+function pageScroller(){ return pages[cur]&&pages[cur].el.querySelector(".text-page,.contact-page,.contents,.opener"); }
+function canScroll(sc,dir){ if(!sc) return false; var max=sc.scrollHeight-sc.clientHeight;
+ return max>4&&((dir>0&&sc.scrollTop<max-2)||(dir<0&&sc.scrollTop>2)); }
 window.addEventListener("wheel",function(e){
  if(document.getElementById("lightbox").classList.contains("on")) return;
  e.preventDefault();
@@ -793,6 +800,8 @@ window.addEventListener("wheel",function(e){
  if(turn){ wheelLock=true; return; }
  var d=e.deltaY;
  if(e.deltaMode===1) d*=33; else if(e.deltaMode===2) d*=window.innerHeight;
+ var sc=pageScroller();
+ if(canScroll(sc,d>0?1:-1)){ sc.scrollTop+=d; wheelLock=false; wheelAcc=0; return; }
  if(Math.abs(d)<0.5) return;
  var now=performance.now();
  if(now-lastWheel>200) wheelAcc=0;
@@ -814,20 +823,29 @@ pagesEl.addEventListener("pointerdown",function(e){
  drag={x0:e.clientX,y0:e.clientY,axis:null,moved:false,id:e.pointerId,dir:0,travel:0,
        v:0,lastT:0,lastTime:performance.now(),
        onControl:!!e.target.closest("a,button"),
-       onSlideshow:!!e.target.closest(".slideshow")};
+       onSlideshow:!!e.target.closest(".slideshow"),
+       scroller:pageScroller(),scrollTop0:0,scrolling:false};
+ if(drag.scroller) drag.scrollTop0=drag.scroller.scrollTop;
 });
 pagesEl.addEventListener("pointermove",function(e){
  if(!drag||e.pointerId!==drag.id) return;
  var dx=e.clientX-drag.x0, dy=e.clientY-drag.y0;
  if(!drag.axis){
-  if(Math.max(Math.abs(dx),Math.abs(dy))<9) return;
-  if(drag.onControl&&Math.max(Math.abs(dx),Math.abs(dy))<22) return;
-  drag.axis=Math.abs(dy)>=Math.abs(dx)?"y":"x";
+  var ax=Math.abs(dx), ay=Math.abs(dy), mx=Math.max(ax,ay);
+  if(mx<10) return;
+  if(Math.min(ax,ay)/mx>0.66&&mx<22) return;   /* diagonal: wait for dominant axis */
+  if(drag.onControl&&mx<22) return;
+  drag.axis=ay>=ax?"y":"x";
   if(drag.onSlideshow&&drag.axis==="x"){ drag.ssSwipe=dx; drag.moved=true; return; }
+  /* vertical on a scrollable page = scroll it, never flip mid-content;
+     only a fresh swipe starting at the top/bottom edge flips */
+  if(drag.axis==="y"&&canScroll(drag.scroller,dy<0?1:-1)) drag.scrolling=true;
   drag.moved=true;
   try{pagesEl.setPointerCapture(e.pointerId);}catch(err){}
  }
  if(drag.ssSwipe!=null){ drag.ssSwipe=dx; return; }
+ if(drag.scrolling){ e.preventDefault();
+  drag.scroller.scrollTop=drag.scrollTop0-dy; return; }
  drag.travel=drag.axis==="y"? -dy/(pagesEl.clientHeight*0.62) : -dx/(pagesEl.clientWidth*0.72);
  e.preventDefault();
  if(reduced) return;
@@ -849,6 +867,7 @@ function endDrag(){
   suppressClick=true; setTimeout(function(){suppressClick=false;},90); return; }
  if(!d.moved) return;
  suppressClick=true; setTimeout(function(){suppressClick=false;},90);
+ if(d.scrolling) return;
  if(reduced){ if(Math.abs(d.travel)>0.07) step(d.travel>0?1:-1); return; }
  if(!turn) return;
  var complete=turn.t>0.30||(d.v>0.0009&&turn.t>0.05);
