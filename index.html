@@ -43,7 +43,7 @@ padding-bottom:max(clamp(16px,3.4vh,38px),env(safe-area-inset-bottom,0px),var(--
 .book{position:relative;width:min(100%,calc((100svh - 40px)*1.86));height:100%;margin:0 auto}
 .book-shadow{position:absolute;inset:2.5% -1.2% -2.2% 1.5%;border-radius:14px;
 background:radial-gradient(closest-side,rgba(52,40,20,.46),rgba(52,40,20,.30) 72%,transparent 100%)}
-.board{position:absolute;inset:0;background:linear-gradient(100deg,#100d0a 0%,#1d1813 6%,#171310 40%,#120f0c 100%);
+.board{position:absolute;inset:0;background:linear-gradient(100deg,#241c15 0%,#33291f 6%,#2b221a 40%,#211a14 100%);
 border-radius:7px 12px 12px 7px;box-shadow:inset 0 0 0 1px rgba(206,177,137,.22),inset 3px 0 6px rgba(0,0,0,.7)}
 .board::before{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.14;border-radius:inherit}
 .board::after{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:rgba(206,177,137,.45)}
@@ -124,7 +124,7 @@ min-height:30px;display:inline-flex;align-items:center;gap:10px;transition:color
 
 /* ---------- cover ---------- */
 .cover{display:grid;grid-template-columns:52px minmax(0,1fr);height:100%}
-.spine{background:linear-gradient(90deg,#0f0c09,#1c1712 70%,#241d15);color:#e9e2d2;
+.spine{background:linear-gradient(90deg,#1d1712,#2e251c 70%,#3a2f23);color:#e9e2d2;
 display:flex;align-items:center;justify-content:center;overflow:hidden}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.44em;
 text-transform:uppercase;white-space:nowrap;font-weight:500}
@@ -303,6 +303,15 @@ radial-gradient(58% 46% at 96% 4%,var(--glow,transparent) 0%,transparent 70%)}
 .dark .cover-rule i{background:rgba(206,177,137,.55)}
 .dark .cover-rule p,.dark .scroll-hint{color:#b7a888}
 .dark .cover-role{color:#f3ecdc}
+/* cover: warm charcoal paper, not flat black — grain, fibres, soft vignette */
+.cover{background:radial-gradient(115% 88% at 38% 30%,#3d3226 0%,#32281e 42%,#28201a 72%,#201913 100%)}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:var(--noise);opacity:.20;mix-blend-mode:overlay}
+.cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+background:repeating-linear-gradient(93deg,rgba(243,236,220,.028) 0 1px,transparent 1px 3px),
+repeating-linear-gradient(4deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),
+radial-gradient(92% 80% at 50% 42%,transparent 58%,rgba(12,8,4,.38) 100%)}
+.cover .spine,.cover .cover-in{position:relative;z-index:2}
+.cover .flow-lines{z-index:1}
 .c-dot{width:9px;height:9px;border-radius:50%;justify-self:center;flex:none}
 .op-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:12px;vertical-align:1px}
 /* ---------- poster slideshow ---------- */
@@ -445,7 +454,7 @@ var PROJECTS=[
  {slug:"poster-designs",plain:"Poster Designs",title:"Poster <em>Designs</em>",disc:"Posters",dot:"#8a8378",
   glow:"rgba(150,140,125,.5)",tint:"#f8f6ef",plate:"#fff",slideshow:true,
   abs:"Posters and album covers — alphabet, festival, advertisement and music, one sheet at a time.",
-  boards:[["poster-1","Alphabet Poster"],["poster-2","Jazz Festival Poster"],["poster-3","PRADA Printed Ad"],["poster-4","Billie Eilish Album Cover"],["poster-5","Billie Eilish Album Cover"]]}
+  boards:[["poster-1-v2","Alphabet Poster"],["poster-2-v2","Jazz Festival Poster"],["poster-3-v2","PRADA Printed Ad"],["poster-4-v2","Billie Eilish Album Cover"],["poster-5-v2","Billie Eilish Album Cover"]]}
 ];
 var EXPERIENCE=[
  ["Graphic Designer","Freelance, Shanghai","2025 – Present"],
@@ -504,7 +513,7 @@ function ssShow(k){
 }
 function buildPages(narrow){
  var list=[];
- list.push({id:"",chapter:"",dark:true,bg:"#14110e",glow:"rgba(206,177,137,.46)",keys:["","top","cover"],html:
+ list.push({id:"",chapter:"",dark:true,bg:"#2a211a",glow:"rgba(206,177,137,.46)",keys:["","top","cover"],html:
   '<div class="cover"><div class="flow-lines" aria-hidden="true">'+flowSVG()+'</div><div class="cover-sheen" aria-hidden="true"></div><div class="spine" aria-hidden="true"><span>Angela Zhang <b>·</b> Portfolio Journal <b>·</b> Vol. 01</span></div><div class="cover-in">'+
   '<div class="cover-top"><p>Portfolio Journal</p><p class="ct-r">Vol. 01</p><p>Shanghai · 2026</p></div>'+
   '<div class="cover-mid"><p class="cover-issue">The Designer Issue</p>'+
