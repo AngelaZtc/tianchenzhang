@@ -280,6 +280,35 @@ font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
 .contact-base button{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--champagne);font-weight:500;min-height:32px;transition:color .3s}
 .contact-base button:hover{color:#f1e9da}
 
+/* ---------- cover flow lines + ambient chapter glow ---------- */
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;
+background:radial-gradient(62% 54% at 50% 46%,var(--glow,transparent) 0%,transparent 70%);
+transition:opacity 1.2s ease}
+.scene{position:relative;z-index:1}
+.cover{position:relative;overflow:hidden}
+.flow-lines{position:absolute;left:0;right:0;bottom:-4%;height:46%;pointer-events:none;opacity:.85}
+.flow-lines svg{width:100%;height:100%;display:block;animation:flowdrift 14s ease-in-out infinite alternate}
+@keyframes flowdrift{from{transform:translateX(-1.2%)}to{transform:translateX(1.2%)}}
+.dark .cover-top{border-color:rgba(206,177,137,.55)}
+.dark .cover-top .ct-r{color:var(--champagne)}
+.dark .masthead h1{color:#f3ecdc}
+.dark .cover-rule i{background:rgba(206,177,137,.55)}
+.dark .cover-rule p,.dark .scroll-hint{color:#b7a888}
+.dark .cover-role{color:#f3ecdc}
+.c-dot{width:9px;height:9px;border-radius:50%;justify-self:center;flex:none}
+.op-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:12px;vertical-align:1px}
+/* ---------- poster slideshow ---------- */
+.slideshow{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:6px var(--gut) 0}
+.slideshow img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 18px 44px rgba(46,35,18,.28)}
+.ss-zone{position:absolute;top:0;bottom:0;width:22%;z-index:3;min-height:44px}
+.ss-prev{left:0}.ss-next{right:0}
+.ss-arrow{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:30px;color:var(--faint);transition:color .3s}
+.ss-prev .ss-arrow{left:14px}.ss-next .ss-arrow{right:14px}
+.ss-zone:hover .ss-arrow{color:var(--red)}
+.ss-dots{display:flex;gap:10px;justify-content:center;padding:14px 0 2px}
+.ss-dots button{width:26px;height:26px;display:grid;place-items:center}
+.ss-dots i{width:7px;height:7px;border-radius:50%;background:#c9bda2;transition:background .3s,transform .3s;display:block}
+.ss-dots button.on i{background:var(--red);transform:scale(1.35)}
 /* ---------- lightbox ---------- */
 .lightbox{position:fixed;inset:0;z-index:60;background:rgba(18,15,11,.97);color:#f1e9da;display:none;flex-direction:column}
 .lightbox.on{display:flex}
@@ -355,6 +384,7 @@ body{overflow:visible;height:auto;background:#fff}body::before,body::after{displ
 </style>
 </head>
 <body>
+<div id="glow" aria-hidden="true"></div>
 <main class="scene">
   <div class="book" id="book" aria-label="Angela Zhang portfolio journal — scroll to turn the pages">
     <div class="book-shadow" aria-hidden="true"></div>
@@ -382,30 +412,33 @@ body{overflow:visible;height:auto;background:#fff}body::before,body::after{displ
 (function(){
 "use strict";
 var PROJECTS=[
- {slug:"beauty-isle",n:"01",plain:"Beauty Isle",title:"Beauty <em>Isle</em>",disc:"UI/UX · App",dark:true,tint:"#070605",plate:"#000",
+ {slug:"bit-institution",plain:"bit institution",title:"bit <em>institution</em>",disc:"Branding",dot:"#e73e90",
+  glow:"rgba(231,62,144,.34)",tint:"#fdf7fa",plate:"#fff",
+  abs:"A brand identity for a children's education institution, built around a simple idea: learning happens bit by bit.",
+  boards:[["bit-1","Thrive · Inspire · Build"],["bit-2","Logo"],["bit-3","Logo variation"],["bit-4","Colour palette"],["bit-5","App & web design"],["bit-6","Applications","#e8e8e8"]]},
+ {slug:"tamarind",plain:"Tamarind",title:"Tama<em>rind</em>",disc:"Branding",dot:"#9ca787",
+  glow:"rgba(156,167,135,.42)",tint:"#f7f6ef",plate:"#fff",
+  abs:"A complete identity system for an Ann Arbor bulk-foods brand, built on a trio of tamarind pods and colours drawn from nature.",
+  boards:[["tamarind-1","Design concept","#9ca787"],["tamarind-2","Mark design"],["tamarind-3","Typeface & logotype"],["tamarind-4","Free space"],["tamarind-5","Logo variation"],["tamarind-6","App design","#9da888"],["tamarind-7","Applications","#d0d2c4"]]},
+ {slug:"beauty-isle",plain:"Beauty Isle",title:"Beauty <em>Isle</em>",disc:"Branding",dark:true,dot:"#ceb189",
+  glow:"rgba(206,177,137,.36)",tint:"#0a0908",plate:"#000",
   abs:"A beauty app concept that identifies the cosmetics in any makeup look from a single photo, and lets you buy the exact products.",
   video:"https://youtu.be/dBB4xLm3-NM",
-  boards:[["1.1","Project overview"],["1.2","User personas"],["1.3","Style guide and logo"],["1.4","Brand applications"],["1.5","App screens"],["1.6","Makeup identification screens"],["1.7","Feed and detail screens"],["1.8","Settings screen"]]},
- {slug:"words-in-ink",n:"02",plain:"Words in Ink",title:"Words <em>in Ink</em>",disc:"Web · Calligraphy",tint:"#f8f6f1",plate:"#fff",
+  boards:[["beauty-1","Project description"],["beauty-2","Personas"],["beauty-3","Style guide"],["beauty-4","Icons & logo"],["beauty-5","App design"],["beauty-6","Applications"]]},
+ {slug:"words-in-ink",plain:"Words in Ink",title:"Words <em>in Ink</em>",disc:"Website",dot:"#8c0303",
+  glow:"rgba(140,3,3,.26)",tint:"#f8f6f1",plate:"#fff",
   abs:"A website introducing the styles and history of traditional Chinese calligraphy, designed in the black-and-white language of ink.",
   video:"https://youtu.be/RzzO5zG8pc",
-  boards:[["2.1","Project overview"],["2.2","Website pages"]]},
- {slug:"roosewood",n:"03",plain:"Roosewood",title:"Roose<em>wood</em>",disc:"Brand & Web",tint:"#f7ece4",plate:"#f7eae6",
-  abs:"A research-led brand and website for Rosewood, a DIY ice cream experience built around rose and wood.",
-  boards:[["3.1","Project overview","linear-gradient(90deg,#f6e8dd 0%,#e7d6c2 10%,#d6bfb1 20%,#cdb2a7 30%,#c4a7a1 45%,#c2a39e 65%)","deep"],["3.2","Market research"],["3.3","Research report"],["3.4","Survey findings","#f6eaea"],["3.5","Website design","linear-gradient(90deg,#f3e7cd 0%,#f5e7da 20%,#f8eae9 45%,#f7eae4 65%,#f4e7d4 100%)"]]},
- {slug:"tamarind",n:"04",plain:"Tamarind",title:"Tama<em>rind</em>",disc:"Brand Identity",tint:"#f7f6ef",plate:"#fff",
-  abs:"A complete identity system for an Ann Arbor bulk-foods brand, built on a trio of tamarind pods and colours drawn from nature.",
-  boards:[["4.1","Mark design"],["4.2","Typeface and logotype"],["4.3","Logo variations"],["4.4","Applications","linear-gradient(90deg,#d0d2c4 0 54%,#9ca787 54% 100%)","deep"]]},
- {slug:"ondines",n:"05",plain:"ONDINE’S",title:"ONDINE’S",disc:"Packaging",tint:"#faf6f2",plate:"#fff",
+  boards:[["words-1","Project description"],["words-2","Typeface & colour palette"],["words-3","Website design"]]},
+ {slug:"ondines",plain:"ONDINE’S",title:"ONDINE’S",disc:"Packaging",dot:"#f5a3b3",
+  glow:"rgba(245,163,179,.42)",tint:"#faf6f2",plate:"#fff",
   abs:"Packaging for a handmade lemonade brand: bottle tags and paper bags in a clean, delicate aesthetic.",
   note:"Honorable Mention · Student Juried Exhibition, Schick Art Gallery, 2022",
-  boards:[["5.1","Paper bag design"],["5.2","Bottle tags and final packaging"]]},
- {slug:"junbucha",n:"06",plain:"Junbucha",title:"Jun<em>bucha</em>",disc:"Brand Redesign",tall:true,tint:"#faf7ec",plate:"#fff",
-  abs:"A full rebrand of a small-batch kombucha label, from the J-and-leaf mark to packaging, web and merchandise.",
-  boards:[["6.1","Logo design"],["6.2","Brand applications"]]},
- {slug:"saratoga-jazz-festival",n:"07",plain:"Saratoga Jazz Festival",title:"Saratoga <em>Jazz Festival</em>",disc:"Poster",tall:true,tint:"#f8f6ef",plate:"#fff",
-  abs:"A 2022 festival poster built from lines and geometry, turning musical instruments into an abstract, vibrant composition.",
-  boards:[["7.1","Project overview"],["7.2","Final poster"]]}
+  boards:[["ondine-1","Project description"],["ondine-2","Paper bag design"],["ondine-3","Tag design & final packaging"]]},
+ {slug:"poster-designs",plain:"Poster Designs",title:"Poster <em>Designs</em>",disc:"Posters",dot:"#8a8378",
+  glow:"rgba(150,140,125,.34)",tint:"#f8f6ef",plate:"#fff",slideshow:true,
+  abs:"Posters and album covers — alphabet, festival, advertisement and music, one sheet at a time.",
+  boards:[["poster-1","Alphabet Poster"],["poster-2","Jazz Festival Poster"],["poster-3","PRADA Printed Ad"],["poster-4","Billie Eilish Album Cover"],["poster-5","Billie Eilish Album Cover"]]}
 ];
 var EXPERIENCE=[
  ["Graphic Designer","Freelance, Shanghai","2025 – Present"],
@@ -434,22 +467,42 @@ function imgTag(p,b){
  /* Desktop: the original PNG, exactly as before. Mobile/narrow only: a
     1200px derivative (the originals run to 15600px and crash iOS Safari
     when several decode at once), lazy so hidden pages don't load theirs. */
- if(narrowMQ.matches) return '<img class="board-img" src="assets/projects/'+b[0]+'-m.svg" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" loading="lazy" decoding="async" draggable="false">';
- return '<img class="board-img" src="assets/projects/'+b[0]+'.png?v=original3" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" decoding="async" draggable="false">';
+ if(narrowMQ.matches) return '<img class="board-img" src="assets/projects2/'+b[0]+'-m.svg" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" loading="lazy" decoding="async" draggable="false">';
+ return '<img class="board-img" src="assets/projects2/'+b[0]+'.svg" alt="'+esc(p.plain+" — "+b[1])+'" data-cap="'+esc(p.plain+" — "+b[1])+'" decoding="async" draggable="false">';
 }
 function capTag(p,b){return '<div class="cap"><span class="tick" aria-hidden="true"></span><p>'+esc(b[1])+'</p>'+
- '<button class="b-x" data-zoom="assets/projects/'+b[0]+'.png?v=original3" data-cap="'+esc(p.plain+" — "+b[1])+'" aria-label="Enlarge: '+esc(b[1])+'">⤢</button></div>';}
+ '<button class="b-x" data-zoom="assets/projects2/'+b[0]+'.svg" data-cap="'+esc(p.plain+" — "+b[1])+'" aria-label="Enlarge: '+esc(b[1])+'">⤢</button></div>';}
 function runhead(l,r){return '<div class="runhead"><p>'+l+'</p><p class="rh-r">'+r+'</p></div>';}
 function folio(){return '<div class="folio"><button data-goto="contents">Contents</button><span class="f-n"><b>%FOLIO%</b> / %TOTAL%</span></div>';}
 
+function flowSVG(){
+ var paths="",k,x,y;
+ for(k=0;k<26;k++){
+  var d="M -20 "+(210-k*7);
+  for(x=0;x<=1020;x+=60){ y=210-k*7+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045; d+=" L "+x+" "+y.toFixed(1); }
+  paths+='<path d="'+d+'" fill="none" stroke="#ceb189" stroke-width="1" opacity="'+Math.max(0.08,0.5-k*0.016).toFixed(2)+'"/>';
+ }
+ return '<svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg>';
+}
+var posterIdx=0;
+function ssShow(k){
+ var p=PROJECTS[PROJECTS.length-1], n=p.boards.length;
+ posterIdx=((k%n)+n)%n;
+ var img=document.getElementById("ss-img"); if(!img) return;
+ var b=p.boards[posterIdx];
+ img.src="assets/projects2/"+b[0]+(narrowMQ.matches?"-m":"")+".svg";
+ img.alt="Poster Designs — "+b[1];
+ document.getElementById("ss-cap").textContent=b[1];
+ document.querySelectorAll("#ss-dots button").forEach(function(el,j){el.classList.toggle("on",j===posterIdx);});
+}
 function buildPages(narrow){
  var list=[];
- list.push({id:"",chapter:"",keys:["","top","cover"],html:
-  '<div class="cover"><div class="spine" aria-hidden="true"><span>Angela Zhang <b>·</b> Portfolio Journal <b>·</b> Vol. 01</span></div><div class="cover-in">'+
+ list.push({id:"",chapter:"",dark:true,bg:"#14110e",glow:"rgba(206,177,137,.30)",keys:["","top","cover"],html:
+  '<div class="cover"><div class="flow-lines" aria-hidden="true">'+flowSVG()+'</div><div class="spine" aria-hidden="true"><span>Angela Zhang <b>·</b> Portfolio Journal <b>·</b> Vol. 01</span></div><div class="cover-in">'+
   '<div class="cover-top"><p>Portfolio Journal</p><p class="ct-r">Vol. 01</p><p>Shanghai · 2026</p></div>'+
   '<div class="cover-mid"><p class="cover-issue">The Designer Issue</p>'+
   '<div class="masthead"><h1><span class="l1"><span>Angela</span></span><span class="l2"><span>Zhang<span class="dot">.</span></span></span></h1></div>'+
-  '<div class="cover-rule"><i></i><p>Seven Projects · 2021 — 2026</p></div></div>'+
+  '<div class="cover-rule"><i></i><p>Five Projects &amp; Posters · 2021 — 2026</p></div></div>'+
   '<div class="cover-foot"><p class="cover-role">Graphic &amp; <em>UI/UX</em> designer<small>Branding · Packaging · Editorial · Digital</small></p>'+
   '<button class="scroll-hint" data-goto="contents" aria-label="Open the journal"><span>'+(touchLike?"Swipe":"Scroll")+'</span><span class="thread" aria-hidden="true"></span></button>'+
   '</div></div></div>'});
@@ -462,12 +515,23 @@ function buildPages(narrow){
    '<div><p class="k">Plates</p><p>'+pad(p.boards.length)+'</p></div>'+
    (p.video?'<div><p class="k">Film</p><p><a class="op-video" href="'+p.video+'" target="_blank" rel="noopener">Watch ↗</a></p></div>':"")+
    '</div>';
-  list.push({id:"/work/"+p.slug,chapter:p.plain,dark:!!p.dark,bg:p.tint,keys:["/work/"+p.slug],html:
-   '<article class="opener"><div class="op-top"><p class="op-no">Nº '+p.n+' <span>/ 07</span></p><p class="op-kind">Selected Work</p></div>'+
-   '<div class="op-ghost" aria-hidden="true">'+p.n+'</div>'+
+  list.push({id:"/work/"+p.slug,chapter:p.plain,dark:!!p.dark,bg:p.tint,glow:p.glow,keys:["/work/"+p.slug],html:
+   '<article class="opener"><div class="op-top"><p><span class="op-dot" style="background:'+p.dot+'"></span>'+esc(p.disc)+'</p><p class="op-kind">Selected Work</p></div>'+
+   '<div class="op-ghost" aria-hidden="true">'+esc(p.plain.charAt(0))+'</div>'+
    '<div class="op-mid"><h2>'+p.title+'</h2><div class="op-rule"><i></i><u></u></div></div>'+
    '<div class="op-low"><div><p class="op-abs">'+esc(p.abs)+'</p>'+
    (p.note?'<p class="op-note">'+esc(p.note)+'</p>':"")+'</div>'+meta+'</div>'+folio()+'</article>'});
+  if(p.slideshow){
+   list.push({id:"/work/"+p.slug+"/1",chapter:p.plain,bg:p.plate,glow:p.glow,keys:["/work/"+p.slug+"/1"],html:
+    '<div class="plate-page">'+runhead(esc(p.plain),"Tap or swipe")+
+    '<div class="slideshow" id="slideshow"><button class="ss-zone ss-prev" data-ss="-1" aria-label="Previous poster"><span class="ss-arrow">‹</span></button>'+
+    '<img id="ss-img" alt="" draggable="false">'+
+    '<button class="ss-zone ss-next" data-ss="1" aria-label="Next poster"><span class="ss-arrow">›</span></button></div>'+
+    '<div class="cap"><span class="tick" aria-hidden="true"></span><p id="ss-cap"></p></div>'+
+    '<div class="ss-dots" id="ss-dots">'+p.boards.map(function(b,k){return '<button data-ss-to="'+k+'" aria-label="Poster '+(k+1)+'"><i></i></button>';}).join("")+'</div>'+
+    folio()+'</div>'});
+   return;
+  }
   /* plates — every board complete, printed to the trim */
   var groups=[], i;
   if(narrow&&!p.tall){ for(i=0;i<p.boards.length;i+=2) groups.push(p.boards.slice(i,i+2)); }
@@ -491,7 +555,7 @@ function buildPages(narrow){
    }
    /* one board to a page: the page IS the board's background, edge to edge.
       Two stacked boards (phone) sit on the project's own paper. */
-   list.push({id:"/work/"+p.slug+"/"+(start+1),chapter:p.plain,dark:!!p.dark,
+   list.push({id:"/work/"+p.slug+"/"+(start+1),chapter:p.plain,dark:!!p.dark,glow:p.glow,
     bg:g.length>1?p.plate:(g[0][2]||p.plate), deep:g.length===1&&g[0][3]==="deep",
     keys:g.map(function(b,k){return "/work/"+p.slug+"/"+(start+k+1);}),html:html});
   });
@@ -517,7 +581,7 @@ function buildPages(narrow){
  function pgOf(key){ for(var k=0;k<list.length;k++) if(list[k].keys.indexOf(key)>=0) return k+1; return 0; }
  list[contentsAt].html=
   '<nav class="contents" aria-label="Contents"><div class="contents-head"><h2>Contents</h2><p>Vol. 01 — The Designer Issue</p></div><ol>'+
-  PROJECTS.map(function(p){return '<li><button class="c-row" data-goto="/work/'+p.slug+'"><span class="c-num">'+p.n+'</span>'+
+  PROJECTS.map(function(p){return '<li><button class="c-row" data-goto="/work/'+p.slug+'"><span class="c-dot" style="background:'+p.dot+'" aria-hidden="true"></span>'+
    '<span class="c-title">'+p.title+'</span><span class="c-leader" aria-hidden="true"></span>'+
    '<span class="c-disc">'+esc(p.disc)+'</span><span class="c-pg">'+pgOf("/work/"+p.slug)+'</span></button></li>';}).join("")+
   '</ol><div class="contents-foot">'+
@@ -646,6 +710,8 @@ function show(i,fadePrev){
 }
 function onSettle(i){
  var p=pages[i];
+ document.documentElement.style.setProperty("--glow",p.glow||"rgba(206,177,137,.22)");
+ if(document.getElementById("ss-img")) ssShow(posterIdx);
  document.title=(p.chapter&&p.id.indexOf("/work/")===0?p.chapter+" — ":"")+"Angela Zhang — Designer, Shanghai";
  try{history.replaceState(null,"",p.id?"#"+p.id:location.pathname+location.search);}catch(e){}
  /* decode only the neighbours, then build their leaves when the browser is idle */
@@ -745,7 +811,8 @@ pagesEl.addEventListener("pointerdown",function(e){
  if(e.button>0||turn) return;
  drag={x0:e.clientX,y0:e.clientY,axis:null,moved:false,id:e.pointerId,dir:0,travel:0,
        v:0,lastT:0,lastTime:performance.now(),
-       onControl:!!e.target.closest("a,button")};
+       onControl:!!e.target.closest("a,button"),
+       onSlideshow:!!e.target.closest(".slideshow")};
 });
 pagesEl.addEventListener("pointermove",function(e){
  if(!drag||e.pointerId!==drag.id) return;
@@ -754,9 +821,11 @@ pagesEl.addEventListener("pointermove",function(e){
   if(Math.max(Math.abs(dx),Math.abs(dy))<9) return;
   if(drag.onControl&&Math.max(Math.abs(dx),Math.abs(dy))<22) return;
   drag.axis=Math.abs(dy)>=Math.abs(dx)?"y":"x";
+  if(drag.onSlideshow&&drag.axis==="x"){ drag.ssSwipe=dx; drag.moved=true; return; }
   drag.moved=true;
   try{pagesEl.setPointerCapture(e.pointerId);}catch(err){}
  }
+ if(drag.ssSwipe!=null){ drag.ssSwipe=dx; return; }
  drag.travel=drag.axis==="y"? -dy/(pagesEl.clientHeight*0.62) : -dx/(pagesEl.clientWidth*0.72);
  e.preventDefault();
  if(reduced) return;
@@ -774,6 +843,8 @@ pagesEl.addEventListener("pointermove",function(e){
 function endDrag(){
  if(!drag) return;
  var d=drag; drag=null;
+ if(d.ssSwipe!=null){ if(Math.abs(d.ssSwipe)>36) ssShow(posterIdx+(d.ssSwipe<0?1:-1));
+  suppressClick=true; setTimeout(function(){suppressClick=false;},90); return; }
  if(!d.moved) return;
  suppressClick=true; setTimeout(function(){suppressClick=false;},90);
  if(reduced){ if(Math.abs(d.travel)>0.07) step(d.travel>0?1:-1); return; }
@@ -800,6 +871,8 @@ pagesEl.addEventListener("click",function(e){
  if(suppressClick||turn) return;
  var g=e.target.closest("[data-goto]");
  if(g){ goTo(findKey(g.getAttribute("data-goto"))); return; }
+ var ss=e.target.closest("[data-ss]"); if(ss){ ssShow(posterIdx+ +ss.getAttribute("data-ss")); return; }
+ var st=e.target.closest("[data-ss-to]"); if(st){ ssShow(+st.getAttribute("data-ss-to")); return; }
  var z=e.target.closest("[data-zoom]");
  if(z){ openLB(z.getAttribute("data-zoom"),z.getAttribute("data-cap")); return; }
  if(e.target.classList.contains("board-img"))
