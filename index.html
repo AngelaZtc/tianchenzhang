@@ -188,9 +188,6 @@ font-size:10px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;posi
 .op-top p{margin:0}
 .op-no{color:var(--red)}.op-no span{color:var(--faint)}
 .op-kind{color:var(--muted);margin-right:-.3em}
-.op-ghost{position:absolute;right:var(--gut);top:7%;z-index:0;font-family:var(--display);font-weight:400;
-font-size:19cqw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(169,135,79,.32);pointer-events:none;user-select:none}
-.dark .op-ghost{-webkit-text-stroke:1px rgba(206,177,137,.40)}
 .op-mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;margin:0 var(--gut);position:relative;z-index:2}
 .opener h2{font-family:var(--serif);font-weight:400;font-size:clamp(45px,6.7cqw,98px);line-height:.98;
 letter-spacing:-.015em;margin:0;max-width:9.5em}
@@ -281,17 +278,24 @@ font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
 .contact-base button:hover{color:#f1e9da}
 
 /* ---------- cover flow lines + ambient chapter glow ---------- */
-#glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;
-background:radial-gradient(62% 54% at 50% 46%,var(--glow,transparent) 0%,transparent 70%);
-transition:opacity 1.2s ease}
+@property --glow{syntax:"<color>";inherits:true;initial-value:transparent}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:1;transition:--glow 1.4s ease;
+background:radial-gradient(88% 72% at 50% 44%,var(--glow,transparent) 0%,transparent 72%),
+radial-gradient(58% 46% at 6% 96%,var(--glow,transparent) 0%,transparent 70%),
+radial-gradient(58% 46% at 96% 4%,var(--glow,transparent) 0%,transparent 70%)}
 .scene{position:relative;z-index:1}
 .cover{position:relative;overflow:hidden}
-.flow-lines{position:absolute;left:0;right:0;bottom:-4%;height:46%;pointer-events:none;opacity:.85}
-.flow-lines svg{width:100%;height:100%;display:block;animation:flowdrift 14s ease-in-out infinite alternate}
-@keyframes flowdrift{from{transform:translateX(-1.2%)}to{transform:translateX(1.2%)}}
+.flow-lines{position:absolute;left:-3%;right:-3%;bottom:-4%;height:44%;pointer-events:none;opacity:.6}
+.flow-lines svg{width:100%;height:100%;display:block;animation:flowdrift 11s ease-in-out infinite alternate}
+.cover-sheen{position:absolute;inset:-20% -60%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(243,236,220,.07) 50%,rgba(206,177,137,.10) 54%,transparent 62%);animation:sheen 8s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-38%)}85%,100%{transform:translateX(38%)}}
+.dark .cover-issue{animation:issuefade 5s ease-in-out infinite alternate}
+@keyframes issuefade{from{opacity:.72}to{opacity:1}}
+@keyframes flowdrift{from{transform:translateX(-1.6%) translateY(.6%)}to{transform:translateX(1.6%) translateY(-.6%)}}
 .dark .cover-top{border-color:rgba(206,177,137,.55)}
 .dark .cover-top .ct-r{color:var(--champagne)}
-.dark .masthead h1{color:#f3ecdc}
+.dark .masthead h1{color:#ece0c6;text-shadow:0 1px 0 rgba(255,248,228,.38),0 -1px 1px rgba(0,0,0,.9),0 3px 6px rgba(0,0,0,.45)}
+.dark .masthead .dot{text-shadow:0 1px 0 rgba(255,220,210,.35),0 -1px 1px rgba(0,0,0,.9)}
 .dark .cover-rule i{background:rgba(206,177,137,.55)}
 .dark .cover-rule p,.dark .scroll-hint{color:#b7a888}
 .dark .cover-role{color:#f3ecdc}
@@ -339,7 +343,6 @@ transition:opacity 1.2s ease}
 .runhead{padding:18px 0 11px;font-size:8.5px;letter-spacing:.2em}
 .folio{padding:10px 0 14px}
 .op-top{padding-top:20px;font-size:9px;letter-spacing:.22em}
-.op-ghost{font-size:38cqw;top:8%;right:var(--gut)}
 .opener h2{font-size:13cqw}
 .op-rule{margin-top:26px}
 .op-low{display:block;padding:24px 0 8px}
@@ -371,7 +374,7 @@ transition:opacity 1.2s ease}
 .opener h2{font-size:11.5cqw}.op-abs{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){
-.masthead .l1>span,.masthead .l2>span{animation:none}
+.masthead .l1>span,.masthead .l2>span,.flow-lines svg,.cover-sheen,.dark .cover-issue{animation:none}
 .scroll-hint .thread::after{animation:none;top:30%}
 .c-title{transition:none}
 }
@@ -413,30 +416,30 @@ body{overflow:visible;height:auto;background:#fff}body::before,body::after{displ
 "use strict";
 var PROJECTS=[
  {slug:"bit-institution",plain:"bit institution",title:"bit <em>institution</em>",disc:"Branding",dot:"#e73e90",
-  glow:"rgba(231,62,144,.34)",tint:"#fdf7fa",plate:"#fff",
+  glow:"rgba(231,62,144,.58)",tint:"#fdf7fa",plate:"#fff",
   abs:"A brand identity for a children's education institution, built around a simple idea: learning happens bit by bit.",
   boards:[["bit-1","Thrive · Inspire · Build"],["bit-2","Logo"],["bit-3","Logo variation"],["bit-4","Colour palette"],["bit-5","App & web design"],["bit-6","Applications","#e8e8e8"]]},
  {slug:"tamarind",plain:"Tamarind",title:"Tama<em>rind</em>",disc:"Branding",dot:"#9ca787",
-  glow:"rgba(156,167,135,.42)",tint:"#f7f6ef",plate:"#fff",
+  glow:"rgba(140,158,118,.64)",tint:"#f7f6ef",plate:"#fff",
   abs:"A complete identity system for an Ann Arbor bulk-foods brand, built on a trio of tamarind pods and colours drawn from nature.",
   boards:[["tamarind-1","Design concept","#9ca787"],["tamarind-2","Mark design"],["tamarind-3","Typeface & logotype"],["tamarind-4","Free space"],["tamarind-5","Logo variation"],["tamarind-6","App design","#9da888"],["tamarind-7","Applications","#d0d2c4"]]},
  {slug:"beauty-isle",plain:"Beauty Isle",title:"Beauty <em>Isle</em>",disc:"Branding",dark:true,dot:"#ceb189",
-  glow:"rgba(206,177,137,.36)",tint:"#0a0908",plate:"#000",
+  glow:"rgba(206,177,137,.56)",tint:"#0a0908",plate:"#000",
   abs:"A beauty app concept that identifies the cosmetics in any makeup look from a single photo, and lets you buy the exact products.",
   video:"https://youtu.be/dBB4xLm3-NM",
   boards:[["beauty-1","Project description"],["beauty-2","Personas"],["beauty-3","Style guide"],["beauty-4","Icons & logo"],["beauty-5","App design"],["beauty-6","Applications"]]},
  {slug:"words-in-ink",plain:"Words in Ink",title:"Words <em>in Ink</em>",disc:"Website",dot:"#8c0303",
-  glow:"rgba(140,3,3,.26)",tint:"#f8f6f1",plate:"#fff",
+  glow:"rgba(150,10,10,.52)",tint:"#f8f6f1",plate:"#fff",
   abs:"A website introducing the styles and history of traditional Chinese calligraphy, designed in the black-and-white language of ink.",
   video:"https://youtu.be/RzzO5zG8pc",
   boards:[["words-1","Project description"],["words-2","Typeface & colour palette"],["words-3","Website design"]]},
  {slug:"ondines",plain:"ONDINE’S",title:"ONDINE’S",disc:"Packaging",dot:"#f5a3b3",
-  glow:"rgba(245,163,179,.42)",tint:"#faf6f2",plate:"#fff",
+  glow:"rgba(242,140,168,.62)",tint:"#faf6f2",plate:"#fff",
   abs:"Packaging for a handmade lemonade brand: bottle tags and paper bags in a clean, delicate aesthetic.",
   note:"Honorable Mention · Student Juried Exhibition, Schick Art Gallery, 2022",
   boards:[["ondine-1","Project description"],["ondine-2","Paper bag design"],["ondine-3","Tag design & final packaging"]]},
  {slug:"poster-designs",plain:"Poster Designs",title:"Poster <em>Designs</em>",disc:"Posters",dot:"#8a8378",
-  glow:"rgba(150,140,125,.34)",tint:"#f8f6ef",plate:"#fff",slideshow:true,
+  glow:"rgba(150,140,125,.5)",tint:"#f8f6ef",plate:"#fff",slideshow:true,
   abs:"Posters and album covers — alphabet, festival, advertisement and music, one sheet at a time.",
   boards:[["poster-1","Alphabet Poster"],["poster-2","Jazz Festival Poster"],["poster-3","PRADA Printed Ad"],["poster-4","Billie Eilish Album Cover"],["poster-5","Billie Eilish Album Cover"]]}
 ];
@@ -477,10 +480,10 @@ function folio(){return '<div class="folio"><button data-goto="contents">Content
 
 function flowSVG(){
  var paths="",k,x,y;
- for(k=0;k<26;k++){
-  var d="M -20 "+(210-k*7);
-  for(x=0;x<=1020;x+=60){ y=210-k*7+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045; d+=" L "+x+" "+y.toFixed(1); }
-  paths+='<path d="'+d+'" fill="none" stroke="#ceb189" stroke-width="1" opacity="'+Math.max(0.08,0.5-k*0.016).toFixed(2)+'"/>';
+ for(k=0;k<15;k++){
+  var d="M -20 "+(214-k*11);
+  for(x=0;x<=1020;x+=60){ y=214-k*11+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045; d+=" L "+x+" "+y.toFixed(1); }
+  paths+='<path d="'+d+'" fill="none" stroke="#ceb189" stroke-width="1" opacity="'+Math.max(0.04,0.24-k*0.013).toFixed(2)+'"/>';
  }
  return '<svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg>';
 }
@@ -497,8 +500,8 @@ function ssShow(k){
 }
 function buildPages(narrow){
  var list=[];
- list.push({id:"",chapter:"",dark:true,bg:"#14110e",glow:"rgba(206,177,137,.30)",keys:["","top","cover"],html:
-  '<div class="cover"><div class="flow-lines" aria-hidden="true">'+flowSVG()+'</div><div class="spine" aria-hidden="true"><span>Angela Zhang <b>·</b> Portfolio Journal <b>·</b> Vol. 01</span></div><div class="cover-in">'+
+ list.push({id:"",chapter:"",dark:true,bg:"#14110e",glow:"rgba(206,177,137,.46)",keys:["","top","cover"],html:
+  '<div class="cover"><div class="flow-lines" aria-hidden="true">'+flowSVG()+'</div><div class="cover-sheen" aria-hidden="true"></div><div class="spine" aria-hidden="true"><span>Angela Zhang <b>·</b> Portfolio Journal <b>·</b> Vol. 01</span></div><div class="cover-in">'+
   '<div class="cover-top"><p>Portfolio Journal</p><p class="ct-r">Vol. 01</p><p>Shanghai · 2026</p></div>'+
   '<div class="cover-mid"><p class="cover-issue">The Designer Issue</p>'+
   '<div class="masthead"><h1><span class="l1"><span>Angela</span></span><span class="l2"><span>Zhang<span class="dot">.</span></span></span></h1></div>'+
@@ -517,7 +520,6 @@ function buildPages(narrow){
    '</div>';
   list.push({id:"/work/"+p.slug,chapter:p.plain,dark:!!p.dark,bg:p.tint,glow:p.glow,keys:["/work/"+p.slug],html:
    '<article class="opener"><div class="op-top"><p><span class="op-dot" style="background:'+p.dot+'"></span>'+esc(p.disc)+'</p><p class="op-kind">Selected Work</p></div>'+
-   '<div class="op-ghost" aria-hidden="true">'+esc(p.plain.charAt(0))+'</div>'+
    '<div class="op-mid"><h2>'+p.title+'</h2><div class="op-rule"><i></i><u></u></div></div>'+
    '<div class="op-low"><div><p class="op-abs">'+esc(p.abs)+'</p>'+
    (p.note?'<p class="op-note">'+esc(p.note)+'</p>':"")+'</div>'+meta+'</div>'+folio()+'</article>'});
