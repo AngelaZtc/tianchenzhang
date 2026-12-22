@@ -592,7 +592,7 @@ box-shadow:inset -6px 0 10px rgba(90,74,50,.20),inset 3px 0 6px rgba(90,74,50,.1
 .dark .cover-rule i{background:var(--ink)}
 .dark .cover-rule p,.dark .scroll-hint{color:var(--muted)}
 .dark .cover-role{color:var(--ink)}
-.cover .flow-lines{opacity:.38}
+.cover .flow-lines{opacity:.46}
 .cover-sheen{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.10) 50%,rgba(206,177,137,.05) 54%,transparent 60%)}
 /* ===== COVER WARM WHITE END ===== */
 /* ===== COVER LIFE (2026-12-22): fine red-dot trail + pointer-bent flow lines =====
@@ -657,6 +657,25 @@ margin:0 var(--gut);padding-top:8px}
 .ss-track,.ss-slide,.plate-page.ss-page{transition:none}
 }
 /* ===== POSTER GALLERY END ===== */
+/* ===== POSTER FIT FIX (2026-12-22, Zhang screenshot) =====
+   Percentage max-height through the flex chain did not cap the tall
+   poster SVG (Safari), so it rendered at slide width and cropped at
+   the bottom under the caption bar. ssShow() now measures the stage
+   and sets --ss-h/--ss-w/--ss-push in px: poster height fits the
+   stage with margin, slide width hugs the poster, and neighbours are
+   pushed so the peek is a narrow sliver at any size (inward on a
+   narrow phone, outward on a wide desktop). Caption bar below. */
+.slideshow{padding:4px 0 12px}
+.ss-track{gap:var(--ss-gap,4.5%)}
+.ss-slide{flex:0 0 var(--ss-w,72%)}
+.ss-slide img{height:var(--ss-h,100%);width:auto;max-width:100%;max-height:none}
+.ss-slide:not(.on):not(.after){transform:translateX(calc(var(--ss-push,0px)*-1)) scale(.92) rotateY(9deg)}
+.ss-slide.after{transform:translateX(var(--ss-push,0px)) scale(.92) rotateY(-9deg)}
+.ss-slide.far:not(.after){transform:translateX(calc(var(--ss-push,0px)*-1.4)) scale(.88) rotateY(12deg)}
+.ss-slide.far.after{transform:translateX(calc(var(--ss-push,0px)*1.4)) scale(.88) rotateY(-12deg)}
+.ss-slide.on{transform:none;position:relative;z-index:2}
+.ss-bar{padding-top:10px}
+/* ===== POSTER FIT FIX END ===== */
 
 
 @media print{
@@ -766,10 +785,10 @@ function folio(){return '<div class="folio"><button data-goto="contents">Content
 
 function flowSVG(){
  var paths="",k,x,y;
- for(k=0;k<15;k++){
-  var d="M -20 "+(214-k*11);
-  for(x=0;x<=1020;x+=60){ y=214-k*11+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045; d+=" L "+x+" "+y.toFixed(1); }
-  paths+='<path class="flow-path" data-k="'+k+'" d="'+d+'" fill="none" stroke="#ceb189" stroke-width="1" opacity="'+Math.max(0.04,0.24-k*0.013).toFixed(2)+'"/>';
+ for(k=0;k<21;k++){
+  var d="M -20 "+(214-k*7.5);
+  for(x=0;x<=1020;x+=60){ y=214-k*7.5+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045; d+=" L "+x+" "+y.toFixed(1); }
+  paths+='<path class="flow-path" data-k="'+k+'" d="'+d+'" fill="none" stroke="#ceb189" stroke-width="0.8" opacity="'+Math.max(0.05,0.30-k*0.012).toFixed(2)+'"/>';
  }
  return '<svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg>';
 }
@@ -788,7 +807,20 @@ function ssShow(k,instant){
   sl.className="ss-slide"+(j===posterIdx?" on":j>posterIdx?" after":"")+
    (Math.abs(j-posterIdx)>1?" far":"");
  });
- var W=stage.clientWidth, slideW=W*(narrowMQ.matches?0.80:0.72), gap=W*(narrowMQ.matches?0.035:0.045);
+ var W=stage.clientWidth, H=stage.clientHeight;
+ /* fit: poster height within the stage (margin top/bottom), width
+    capped so the sheet never dominates; slide hugs the poster */
+ var frac=narrowMQ.matches?0.80:0.62;
+ var posterH=Math.max(120,Math.min(H-28, W*frac/0.65));
+ var slideW=posterH*0.80, gap=W*(narrowMQ.matches?0.035:0.045);
+ track.style.setProperty("--ss-h",posterH.toFixed(1)+"px");
+ track.style.setProperty("--ss-w",slideW.toFixed(1)+"px");
+ track.style.setProperty("--ss-gap",gap.toFixed(1)+"px");
+ /* neighbour peek: aim for a narrow sliver (~110px desktop, ~28px phone) */
+ var peekT=narrowMQ.matches?28:Math.min(110,W*0.09);
+ var imgW=posterH*0.70*0.92;
+ var push=(W-peekT)-(W/2+slideW/2+gap+(slideW-imgW)/2);
+ track.style.setProperty("--ss-push",push.toFixed(1)+"px");
  var x=W/2-(posterIdx*(slideW+gap)+slideW/2);
  if(instant) track.classList.add("no-trans");
  track.style.transform="translate3d("+x.toFixed(1)+"px,0,0)";
@@ -1285,7 +1317,7 @@ lbImg.addEventListener("click",function(){
    is near or the lines are settling. Pauses during a page turn and is
    off entirely under reduced motion. Path data only — no layout work. */
 var flowLife={px:500,py:130,tx:500,ty:130,amp:0,tamp:0,raf:0,idle:0};
-function flowBaseY(k,x){return 214-k*11+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045;}
+function flowBaseY(k,x){return 214-k*7.5+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045;}
 function flowDraw(){
  if(!pages[0]||!pages[0].el) return;
  var paths=pages[0].el.querySelectorAll(".flow-path");
