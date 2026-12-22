@@ -883,7 +883,7 @@ var PROJECTS=[
   dot:"#002c5f",glow:"rgba(0,44,95,.5)",tint:"#f6f5f1",plate:"#fff",
   abs:"Vision-inclusive in-vehicle interface — UX design. Seeing the road, differently: an infotainment and cluster experience for drivers with vision differences.",
   note:"UX Designer — AI map · homepage · prototype",
-  meta:[["Client","Hyundai"],["Team","Five"],["Format","In-vehicle HMI"]],
+  meta:[["Client","UMSI × Hyundai"],["Team","Group 7 · Five"],["Timeline","Jan–Apr 2025"]],
   boards:[]},
  {slug:"words-in-ink",plain:"Words in Ink",title:"Words <em>in Ink</em>",disc:"Website",dot:"#8c0303",
   glow:"rgba(150,10,10,.52)",tint:"#f8f6f1",plate:"#fff",
@@ -1123,23 +1123,23 @@ function hyundaiPages(p){
  page("problem","The Problem",
   head("The Problem","Driving asks <em>everything</em> of the eyes.")+
   '<div class="hy-cols"><div>'+
-  '<p class="hy-body">The instrument cluster and centre display assume sharp, typical vision: small type, dense alerts, information that must be read at a glance, at speed.</p>'+
-  '<p class="hy-body">For drivers with vision differences, that assumption quietly excludes. Our brief — a Hyundai EV project in Ann Arbor — was a <em>vision-inclusive</em> experience: legible, calm, trustworthy for more kinds of eyes.</p></div>'+
-  rows([["Legible at a glance","Large type, high contrast, one message at a time"],
-        ["Plain language","Sentences, not symbols"],
-        ["Personal by default","Display and reading level adapt to the driver"]])+
+  '<p class="hy-body">The cluster and centre display assume sharp, typical vision — yet over <em>150 million Americans</em> live with refractive error, and <em>2.2% of drivers</em> have colour-vision deficiency.</p>'+
+  '<p class="hy-body">Farsighted, nearsighted, colour blindness, astigmatism: at night, in glare, in bad weather, small type and dense alerts quietly exclude. Our brief was a <em>vision-inclusive</em> display — legible, calm, trustworthy for more kinds of eyes.</p></div>'+
+  rows([["Legible at a glance","Large type, high contrast, 48px+ targets"],
+        ["Never colour alone","Colour paired with shape and text"],
+        ["Personal by default","Visual modes and reading levels adapt to the driver"]])+
   '</div>'),
  page("role","Role & Process",
   head("Role &amp; Process","My role, and <em>how we worked</em>.")+
   rows([["Role","UX Designer, in a team of five"],
         ["I owned","The AI-supported accessible map, and the homepage"],
         ["I also led","Prototype links and the final presentation"],
-        ["Context","Hyundai EV Project, Ann Arbor · 2025"]])+
+        ["Context","UMSI × Hyundai · Group 7 · Jan–Apr 2025"]])+
   '<div class="hy-rule" aria-hidden="true"><i></i><u></u></div>'+
   '<div class="hy-steps">'+
-  [["01","Research","Understanding drivers with vision differences and the in-vehicle context."],
-   ["02","Concept","Framing a vision-inclusive direction for cluster and infotainment."],
-   ["03","Prototype","Building the experience as an interactive prototype."],
+  [["01","Research","Literature review, 5 interviews, a 13-person survey; 5 brands, 30+ sources compared."],
+   ["02","Concept","Two personas — Max, 68, low vision; Lisa, night-glare commuter — set the direction."],
+   ["03","Prototype","Concept testing with 7 drivers, then an interactive prototype."],
    ["04","Usability testing","Moderated, in-person sessions with nine participants."],
    ["05","High-fidelity","Refining the final interface and design system."]]
    .map(function(st){return '<div class="hy-step"><p class="n">'+st[0]+'</p><h4>'+st[1]+'</h4><p>'+st[2]+'</p></div>';}).join("")+
@@ -1147,12 +1147,12 @@ function hyundaiPages(p){
  page("research","Research → Iteration",
   head("Research → Iteration","Tested with <em>nine drivers</em>.")+
   '<div class="hy-cols"><div>'+
-  '<p class="hy-body">The final round of usability testing was moderated and in person: <em>nine participants</em>, thirty to forty-five minutes each, working through the prototype as they would in the car.</p>'+
-  '<p class="hy-body">Findings fed directly into the final iteration: what drivers hesitated over was simplified, enlarged, or said in plainer words.</p></div>'+
-  rows([["Participants","Nine drivers"],
-        ["Format","Moderated, in person"],
-        ["Session","30–45 minutes each"],
-        ["Stage","Final prototype, before high-fidelity"]])+
+  '<p class="hy-body">Research ran in layers: literature review, <em>5 interviews</em>, a <em>13-person survey</em>, competitive analysis of Hyundai, Tesla, Ford, GM and Toyota across <em>30+ sources</em> — then concept testing with 7, and usability testing with <em>nine participants</em>, moderated, in person, 30–45 minutes each.</p>'+
+  '<p class="hy-body">Night glare was hardest; small, low-contrast warnings were missed. Drivers asked for large buttons, optional voice, and custom font and colour. So we labelled icons, layered warning explanations, brought reading level upfront, simplified map layers, and made voice frequency controllable.</p></div>'+
+  rows([["Max, 68","Retired lawyer, Los Angeles — low vision, colour blindness"],
+        ["Lisa","Commuter — nearsighted, astigmatism, night glare"],
+        ["Testing","7 concept · 9 usability, moderated in person"],
+        ["Session","30–45 minutes each"]])+
   '</div>'),
  page("homepage","Homepage",
   '<div class="hy-feat"><div>'+
@@ -1184,9 +1184,9 @@ function hyundaiPages(p){
   head("Design System","A system built <em>to be read</em>.")+
   '<div class="hy-cols"><div>'+
   '<p class="hy-body">Accessibility is not buried in a menu; it is a <em>Customize</em> mode of its own — Sunlight, Grayscale, High Contrast and Color Blind (tuned for four types of colour blindness), with recommended brightness and font size.</p>'+
-  rows([["Display modes","Sunlight · Grayscale · High Contrast · Color Blind"],
-        ["Personalisation","Brightness, font size, reading level, language"],
-        ["Feasibility","Designed with technical feasibility in view"]])+
+  rows([["Brand blues","#003984 · #0168F0, glanceable by design"],
+        ["Guidelines","Google accessibility · NHTSA · Android Auto"],
+        ["Redundant coding","Colour + shape + text; voice as an optional second channel"]])+
   '</div>'+
   screen("Customize","hy-custom")+'</div>'),
  page("reflection","Reflection",
