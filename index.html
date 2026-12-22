@@ -592,7 +592,7 @@ box-shadow:inset -6px 0 10px rgba(90,74,50,.20),inset 3px 0 6px rgba(90,74,50,.1
 .dark .cover-rule i{background:var(--ink)}
 .dark .cover-rule p,.dark .scroll-hint{color:var(--muted)}
 .dark .cover-role{color:var(--ink)}
-.cover .flow-lines{opacity:.46}
+.cover .flow-lines{opacity:.58}
 .cover-sheen{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.10) 50%,rgba(206,177,137,.05) 54%,transparent 60%)}
 /* ===== COVER WARM WHITE END ===== */
 /* ===== COVER LIFE (2026-12-22): fine red-dot trail + pointer-bent flow lines =====
@@ -788,7 +788,7 @@ function flowSVG(){
  for(k=0;k<21;k++){
   var d="M -20 "+(214-k*7.5);
   for(x=0;x<=1020;x+=60){ y=214-k*7.5+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045; d+=" L "+x+" "+y.toFixed(1); }
-  paths+='<path class="flow-path" data-k="'+k+'" d="'+d+'" fill="none" stroke="#ceb189" stroke-width="0.8" opacity="'+Math.max(0.05,0.30-k*0.012).toFixed(2)+'"/>';
+  paths+='<path class="flow-path" data-k="'+k+'" d="'+d+'" fill="none" stroke="#c2a06b" stroke-width="0.8" opacity="'+Math.max(0.06,0.36-k*0.014).toFixed(2)+'"/>';
  }
  return '<svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg>';
 }
