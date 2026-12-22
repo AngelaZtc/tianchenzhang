@@ -565,6 +565,36 @@ opacity:.65;pointer-events:none}
 .scroll-hint .thread::after{animation:none;top:30%}
 .c-title{transition:none}
 }
+/* ===== COVER WARM WHITE (2026-12-22, sample B) ===== */
+.page.dark:has(.cover){background:linear-gradient(93deg,#efe7d8 0%,#f7f3ec 8%,#fdfaf3 36%,#f7f3ec 80%,#f1eadd 100%);color:var(--ink)}
+.page.dark:has(.cover)::after{background:
+linear-gradient(90deg,rgba(90,74,50,.20) 0,rgba(90,74,50,.09) 12px,rgba(90,74,50,.03) 34px,rgba(255,255,255,.35) 58px,transparent 96px),
+linear-gradient(270deg,rgba(90,74,50,.10) 0,transparent 14px),
+linear-gradient(0deg,rgba(90,74,50,.07) 0,transparent 12px),
+linear-gradient(180deg,rgba(255,255,255,.5) 0,transparent 10px)}
+.cover{background:radial-gradient(118% 92% at 36% 26%,#fdfaf3 0%,#f7f3ec 42%,#f3ecdc 76%,#ede3d0 100%)}
+.cover::before{mix-blend-mode:soft-light;opacity:.55}
+.cover::after{background:
+linear-gradient(90deg,rgba(90,74,50,.16),rgba(90,74,50,.06) 4.5%,rgba(255,255,255,.35) 7%,transparent 12%),
+linear-gradient(180deg,rgba(255,255,255,.45),transparent 16%,transparent 84%,rgba(120,100,70,.10)),
+linear-gradient(270deg,rgba(90,74,50,.10),transparent 3.5%),
+repeating-linear-gradient(93deg,rgba(120,100,70,.022) 0 1px,transparent 1px 3px),
+repeating-linear-gradient(4deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),
+radial-gradient(94% 82% at 50% 40%,transparent 58%,rgba(120,100,70,.12) 100%)}
+.cover .spine{color:#4a4034;background-image:var(--noise3),linear-gradient(90deg,#e7dcc6,#f1ead9 42%,#f7f3ec 78%,#e9dfca);
+box-shadow:inset -6px 0 10px rgba(90,74,50,.20),inset 3px 0 6px rgba(90,74,50,.14),inset -1px 0 0 rgba(255,255,255,.65)}
+.cover .spine b{color:var(--red)}
+.dark .cover-top{border-color:var(--ink)}
+.dark .cover-top .ct-r{color:var(--red)}
+.dark .cover-issue{color:var(--gold)}
+.dark .masthead h1{color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 1px rgba(90,74,50,.22)}
+.dark .masthead .dot{color:var(--red);text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 1px rgba(90,74,50,.25)}
+.dark .cover-rule i{background:var(--ink)}
+.dark .cover-rule p,.dark .scroll-hint{color:var(--muted)}
+.dark .cover-role{color:var(--ink)}
+.cover .flow-lines{opacity:.38}
+.cover-sheen{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.10) 50%,rgba(206,177,137,.05) 54%,transparent 60%)}
+/* ===== COVER WARM WHITE END ===== */
 @media print{
 body{overflow:visible;height:auto;background:#fff}body::before,body::after{display:none}
 .scene{height:auto;padding:0}.book-shadow,.board,.block-r,.block-b,.leaf,.curl-shadow,.flap-shadow{display:none!important}
@@ -730,7 +760,7 @@ function bitProcessPage(p){
 /* ===== BIT-PROCESS-PAGE END ===== */
 function buildPages(narrow){
  var list=[];
- list.push({id:"",chapter:"",dark:true,bg:"#2a211a",glow:"rgba(206,177,137,.46)",keys:["","top","cover"],html:
+ list.push({id:"",chapter:"",dark:true,bg:"#f7f3ec",glow:"rgba(206,177,137,.34)",keys:["","top","cover"],html:
   '<div class="cover"><div class="flow-lines" aria-hidden="true">'+flowSVG()+'</div><div class="cover-sheen" aria-hidden="true"></div><div class="spine" aria-hidden="true"><span>Angela Zhang <b>·</b> Portfolio Journal <b>·</b> Vol. 01</span></div><div class="cover-in">'+
   '<div class="cover-top"><p>Portfolio Journal</p><p class="ct-r">Vol. 01</p><p>Shanghai · 2026</p></div>'+
   '<div class="cover-mid"><p class="cover-issue">The Designer Issue</p>'+
