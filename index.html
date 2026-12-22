@@ -595,6 +595,34 @@ box-shadow:inset -6px 0 10px rgba(90,74,50,.20),inset 3px 0 6px rgba(90,74,50,.1
 .cover .flow-lines{opacity:.38}
 .cover-sheen{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.10) 50%,rgba(206,177,137,.05) 54%,transparent 60%)}
 /* ===== COVER WARM WHITE END ===== */
+/* ===== COVER LIFE (2026-12-22): fine red-dot trail + pointer-bent flow lines =====
+   No bleeding masthead; layout, fonts, name colour and black rules unchanged.
+   The timed sheen is retired — the pointer-bent lines carry the motion now. */
+.cover-sheen{display:none}
+.masthead .dot{position:relative;display:inline-block;transform-origin:50% 84%;
+animation:dotbreathe 4.6s ease-in-out infinite;will-change:transform}
+@keyframes dotbreathe{0%,100%{transform:translate(0,0) scale(1)}
+50%{transform:translate(1.5px,-2.5px) scale(1.07)}}
+.dot-trail{position:absolute;right:64%;bottom:7%;width:1.08em;height:.30em;pointer-events:none}
+.dot-trail i{position:absolute;border-radius:50%;background:var(--red);
+animation:trailfade 4.6s ease-in-out infinite alternate}
+.dot-trail i:nth-child(1){left:94%;bottom:4%;width:3px;height:3px;opacity:.55}
+.dot-trail i:nth-child(2){left:83%;bottom:16%;width:2.6px;height:2.6px;opacity:.47;animation-delay:.35s}
+.dot-trail i:nth-child(3){left:72%;bottom:29%;width:2.4px;height:2.4px;opacity:.40;animation-delay:.7s}
+.dot-trail i:nth-child(4){left:60%;bottom:41%;width:2.2px;height:2.2px;opacity:.34;animation-delay:1.05s}
+.dot-trail i:nth-child(5){left:48%;bottom:51%;width:2px;height:2px;opacity:.28;animation-delay:1.4s}
+.dot-trail i:nth-child(6){left:36%;bottom:59%;width:1.8px;height:1.8px;opacity:.23;animation-delay:1.75s}
+.dot-trail i:nth-child(7){left:24%;bottom:64%;width:1.6px;height:1.6px;opacity:.18;animation-delay:2.1s}
+.dot-trail i:nth-child(8){left:12%;bottom:67%;width:1.4px;height:1.4px;opacity:.14;animation-delay:2.45s}
+@keyframes trailfade{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+body.flipping .masthead .dot,body.flipping .dot-trail i{animation-play-state:paused}
+.leaf-clone .dot-trail{display:none}
+.leaf-clone .masthead .dot{animation:none}
+@media (prefers-reduced-motion:reduce){
+.masthead .dot,.dot-trail i{animation:none}
+}
+/* ===== COVER LIFE END ===== */
+
 @media print{
 body{overflow:visible;height:auto;background:#fff}body::before,body::after{display:none}
 .scene{height:auto;padding:0}.book-shadow,.board,.block-r,.block-b,.leaf,.curl-shadow,.flap-shadow{display:none!important}
@@ -703,7 +731,7 @@ function flowSVG(){
  for(k=0;k<15;k++){
   var d="M -20 "+(214-k*11);
   for(x=0;x<=1020;x+=60){ y=214-k*11+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045; d+=" L "+x+" "+y.toFixed(1); }
-  paths+='<path d="'+d+'" fill="none" stroke="#ceb189" stroke-width="1" opacity="'+Math.max(0.04,0.24-k*0.013).toFixed(2)+'"/>';
+  paths+='<path class="flow-path" data-k="'+k+'" d="'+d+'" fill="none" stroke="#ceb189" stroke-width="1" opacity="'+Math.max(0.04,0.24-k*0.013).toFixed(2)+'"/>';
  }
  return '<svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg>';
 }
@@ -764,7 +792,7 @@ function buildPages(narrow){
   '<div class="cover"><div class="flow-lines" aria-hidden="true">'+flowSVG()+'</div><div class="cover-sheen" aria-hidden="true"></div><div class="spine" aria-hidden="true"><span>Angela Zhang <b>·</b> Portfolio Journal <b>·</b> Vol. 01</span></div><div class="cover-in">'+
   '<div class="cover-top"><p>Portfolio Journal</p><p class="ct-r">Vol. 01</p><p>Shanghai · 2026</p></div>'+
   '<div class="cover-mid"><p class="cover-issue">The Designer Issue</p>'+
-  '<div class="masthead"><h1><span class="l1"><span>Angela</span></span><span class="l2"><span>Zhang<span class="dot">.</span></span></span></h1></div>'+
+  '<div class="masthead"><h1><span class="l1"><span>Angela</span></span><span class="l2"><span>Zhang<span class="dot">.<span class="dot-trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></span></h1></div>'+
   '<div class="cover-rule"><i></i><p>Five Projects &amp; Posters · 2021 — 2026</p></div></div>'+
   '<div class="cover-foot"><p class="cover-role">Graphic &amp; <em>UI/UX</em> designer<small>Branding · Packaging · Editorial · Digital</small></p>'+
   '<button class="scroll-hint" data-goto="contents" aria-label="Open the journal"><span>'+(touchLike?"Swipe":"Scroll")+'</span><span class="thread" aria-hidden="true"></span></button>'+
@@ -1195,6 +1223,57 @@ lbImg.addEventListener("click",function(){
  if(lbBody.classList.contains("zoomed"))
   lbBody.scrollTo((lbBody.scrollWidth-lbBody.clientWidth)/2,(lbBody.scrollHeight-lbBody.clientHeight)/2);
 });
+
+
+/* ---------- cover life: flow lines bend under the pointer ----------
+   Water-surface deflection with spring-back; rAF only while the pointer
+   is near or the lines are settling. Pauses during a page turn and is
+   off entirely under reduced motion. Path data only — no layout work. */
+var flowLife={px:500,py:130,tx:500,ty:130,amp:0,tamp:0,raf:0,idle:0};
+function flowBaseY(k,x){return 214-k*11+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045;}
+function flowDraw(){
+ if(!pages[0]||!pages[0].el) return;
+ var paths=pages[0].el.querySelectorAll(".flow-path");
+ for(var i=0;i<paths.length;i++){
+  var k=+paths[i].getAttribute("data-k"), d="M -20 "+flowBaseY(k,-20).toFixed(1);
+  var lineY=flowBaseY(k,flowLife.px), dy=lineY-flowLife.py;
+  var gy=Math.exp(-(dy*dy)/(2*120*120)), sign=dy>=0?1:-1;
+  for(var x=0;x<=1020;x+=60){
+   var dx=x-flowLife.px, gx=Math.exp(-(dx*dx)/(2*190*190));
+   var y=flowBaseY(k,x)+flowLife.amp*gx*gy*sign;
+   d+=" L "+x+" "+y.toFixed(1);
+  }
+  paths[i].setAttribute("d",d);
+ }
+}
+function flowFrame(){
+ flowLife.raf=0;
+ if(turn||document.hidden){ flowLife.amp=0; flowLife.tamp=0; flowDraw(); return; }
+ flowLife.px+=(flowLife.tx-flowLife.px)*0.14;
+ flowLife.py+=(flowLife.ty-flowLife.py)*0.14;
+ flowLife.amp+=(flowLife.tamp-flowLife.amp)*0.10;
+ flowDraw();
+ if(Math.abs(flowLife.tamp-flowLife.amp)>0.05||flowLife.amp>0.05||
+    Math.abs(flowLife.tx-flowLife.px)>1||Math.abs(flowLife.ty-flowLife.py)>1)
+  flowLife.raf=requestAnimationFrame(flowFrame);
+ else if(flowLife.amp!==0){ flowLife.amp=0; flowDraw(); }
+}
+function flowKick(){ if(!flowLife.raf&&!reduced) flowLife.raf=requestAnimationFrame(flowFrame); }
+pagesEl.addEventListener("pointermove",function(e){
+ if(reduced||cur!==0||turn) return;
+ var svg=pages[0]&&pages[0].el?pages[0].el.querySelector(".flow-lines svg"):null; if(!svg) return;
+ var r=svg.getBoundingClientRect(); if(!r.width) return;
+ flowLife.tx=(e.clientX-r.left)/r.width*1000;
+ flowLife.ty=(e.clientY-r.top)/r.height*240;
+ var near=Math.exp(-Math.pow((flowLife.ty-130)/300,2));
+ flowLife.tamp=13*near;
+ clearTimeout(flowLife.idle);
+ flowLife.idle=setTimeout(function(){ flowLife.tamp=0; flowKick(); },900);
+ flowKick();
+},{passive:true});
+pagesEl.addEventListener("pointerleave",function(){
+ flowLife.tamp=0; flowKick();
+},{passive:true});
 
 /* ---------- start ---------- */
 function hashKey(){ return decodeURIComponent((location.hash||"").replace(/^#/,"")); }
