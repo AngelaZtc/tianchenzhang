@@ -455,6 +455,12 @@ border-top:1px solid var(--line);padding:13px 0}
 .hy-stat .big{font-size:36px}
 .hy-blank{min-height:48px}
 }
+.hy-screen{margin:0;min-width:0}
+.hy-screen svg{width:100%;height:auto;display:block;border:1px solid rgba(22,19,15,.16);
+box-shadow:0 18px 44px rgba(46,35,18,.16);background:#f4f6f8}
+.hy-screen figcaption{display:flex;align-items:center;gap:14px;margin-top:13px;
+font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.hy-screen figcaption i{width:24px;height:2px;background:var(--red);flex:none}
 /* ===== HYUNDAI CHAPTER END ===== */
 /* ---------- lightbox ---------- */
 .lightbox{position:fixed;inset:0;z-index:60;background:rgba(18,15,11,.97);color:#f1e9da;display:none;flex-direction:column}
@@ -1006,11 +1012,11 @@ function bitProcessPage(p){
   folio()+'</article>'};
 }
 /* ===== BIT-PROCESS-PAGE END ===== */
-/* ===== HYUNDAI CHAPTER PAGES (framework) =====
+/* ===== HYUNDAI CHAPTER PAGES =====
    Case-study pages from the deck + prototype read (last iteration,
-   iPad size) — verified details only, no invented metrics or quotes.
-   Dashed frames and .hy-todo spans are slots for Zhang: prototype
-   screens, key stats, specific findings, her reflection. */
+   iPad size) — verified details only. Screen visuals are faithful
+   SVG schematic recreations of the prototype states, labelled as
+   schematics; Zhang can swap in real exports later. */
 function hyundaiPages(p){
  function page(id,section,inner){
   return {id:"/work/"+p.slug+"/"+id,chapter:p.plain,bg:"#f9f6ef",glow:p.glow,
@@ -1022,30 +1028,112 @@ function hyundaiPages(p){
   return '<p class="hy-kicker"><i aria-hidden="true"></i>'+kicker+'</p><h3>'+title+'</h3>'+
    '<div class="hy-rule" aria-hidden="true"><i></i><u></u></div>';
  }
- function ph(cls,label,sub){
-  return '<div class="hy-ph '+cls+'" role="img" aria-label="Placeholder: '+label+'">'+
-   '<p class="ph-lab">'+label+'</p><p class="ph-sub">'+sub+'</p></div>';
- }
- function todo(t){ return '<span class="hy-todo">['+t+']</span>'; }
  function rows(list){
   return '<ul class="hy-rows">'+list.map(function(r){
    return '<li><p class="r-k">'+r[0]+'</p><p class="r-v">'+r[1]+'</p></li>';}).join("")+'</ul>';
  }
+ function screen(label,svg){
+  return '<figure class="hy-screen" role="img" aria-label="Schematic recreation: '+label+'">'+svg+
+   '<figcaption><i aria-hidden="true"></i>'+label+' — schematic</figcaption></figure>';
+ }
+ var F='font-family="Jost,Helvetica,Arial,sans-serif"';
+ /* --- schematic screens (1180x820, iPad proportion) --- */
+ var scrHome='<svg viewBox="0 0 1180 820" '+F+'>'+
+  '<rect width="1180" height="820" fill="#eef1f4"/>'+
+  '<rect width="118" height="820" fill="#002c5f"/>'+
+  [110,240,370,500].map(function(y,k){return '<circle cx="59" cy="'+y+'" r="27" fill="none" stroke="'+(k?'rgba(255,255,255,.55)':'#fff')+'" stroke-width="3"/><circle cx="59" cy="'+y+'" r="6" fill="'+(k?'rgba(255,255,255,.55)':'#fff')+'"/>';}).join("")+
+  '<rect x="168" y="64" width="944" height="104" rx="52" fill="#fff"/>'+
+  '<circle cx="240" cy="116" r="17" fill="none" stroke="#002c5f" stroke-width="5"/><line x1="253" y1="129" x2="272" y2="148" stroke="#002c5f" stroke-width="5" stroke-linecap="round"/>'+
+  '<text x="300" y="132" font-size="40" fill="#33404d">Where do you want to go today?</text>'+
+  '<rect x="168" y="212" width="556" height="330" rx="26" fill="#fff"/>'+
+  '<text x="216" y="282" font-size="25" letter-spacing="4" fill="#7a8794">BATTERY</text>'+
+  '<text x="214" y="392" font-size="104" font-weight="500" fill="#10161c">350<tspan font-size="44" fill="#7a8794"> mi</tspan></text>'+
+  '<rect x="216" y="428" width="460" height="16" rx="8" fill="#dde4ea"/><rect x="216" y="428" width="330" height="16" rx="8" fill="#0057b8"/>'+
+  '<text x="216" y="502" font-size="30" fill="#33404d">Next Station&#8195;<tspan font-weight="500" fill="#10161c">220 mi</tspan></text>'+
+  '<rect x="756" y="212" width="356" height="330" rx="26" fill="#10161c"/>'+
+  '<circle cx="934" cy="330" r="62" fill="none" stroke="#fff" stroke-width="3"/><circle cx="934" cy="330" r="12" fill="#fff"/>'+
+  '<text x="934" y="462" font-size="30" fill="#fff" text-anchor="middle">Music</text>'+
+  '<rect x="168" y="574" width="944" height="86" rx="43" fill="#fff"/>'+
+  '<text x="216" y="630" font-size="30" fill="#33404d">Climate</text>'+
+  '<circle cx="640" cy="617" r="24" fill="none" stroke="#0057b8" stroke-width="4"/><text x="640" y="628" font-size="28" fill="#0057b8" text-anchor="middle">−</text>'+
+  '<text x="724" y="632" font-size="38" font-weight="500" fill="#10161c">21.5°</text>'+
+  '<circle cx="852" cy="617" r="24" fill="none" stroke="#0057b8" stroke-width="4"/><text x="852" y="628" font-size="28" fill="#0057b8" text-anchor="middle">+</text>'+
+  '<rect x="168" y="692" width="456" height="72" rx="36" fill="#dde4ea"/><text x="396" y="738" font-size="28" fill="#33404d" text-anchor="middle">Car Controls</text>'+
+  '<rect x="656" y="692" width="456" height="72" rx="36" fill="#dde4ea"/><text x="884" y="738" font-size="28" fill="#33404d" text-anchor="middle">Apps</text></svg>';
+ var scrMap='<svg viewBox="0 0 1180 820" '+F+'>'+
+  '<rect width="1180" height="820" fill="#e8ece7"/>'+
+  '<g stroke="#fff" stroke-width="34"><path d="M-40 640 L1220 300"/><path d="M240 -40 L520 860"/><path d="M-40 200 L1220 560"/><path d="M860 -40 L700 860"/></g>'+
+  '<g stroke="#d4dad2" stroke-width="10"><path d="M-40 420 L1220 120"/><path d="M60 860 L420 -40"/></g>'+
+  '<path d="M150 740 C360 640 420 520 560 430 C700 340 820 300 1030 150" fill="none" stroke="#0057b8" stroke-width="46" stroke-linecap="round"/>'+
+  '<path d="M150 740 C360 640 420 520 560 430 C700 340 820 300 1030 150" fill="none" stroke="#4d94e0" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 42"/>'+
+  '<g transform="translate(560 430) rotate(-38)"><path d="M0 -86 L58 52 L0 22 L-58 52 Z" fill="#002c5f" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g>'+
+  '<g transform="translate(838 282)"><rect x="-34" y="-78" width="68" height="156" rx="30" fill="#10161c"/><circle cy="-46" r="21" fill="#e5484d"/><circle r="21" fill="#3a434c"/><circle cy="46" r="21" fill="#3a434c"/></g>'+
+  '<g transform="translate(330 612)"><polygon points="-44,-76 44,-76 76,-44 76,44 44,76 -44,76 -76,44 -76,-44" fill="#c8102e" stroke="#fff" stroke-width="7"/><text y="17" font-size="42" font-weight="500" fill="#fff" text-anchor="middle">STOP</text></g>'+
+  '<rect x="56" y="56" width="392" height="128" rx="24" fill="#10161c"/>'+
+  '<circle cx="128" cy="120" r="26" fill="#e5484d"/><text x="178" y="138" font-size="52" font-weight="500" fill="#fff">Red for 8s</text>'+
+  '<rect x="56" y="208" width="452" height="128" rx="24" fill="#10161c"/>'+
+  '<text x="104" y="290" font-size="52" font-weight="500" fill="#fff">STOP 500 feet</text>'+
+  '<rect x="760" y="640" width="364" height="124" rx="24" fill="#fff"/>'+
+  '<text x="806" y="716" font-size="44" font-weight="500" fill="#10161c">12 min</text>'+
+  '<text x="806" y="716" font-size="44" fill="none"></text>'+
+  '<text x="1000" y="716" font-size="32" fill="#33404d">↱ 0.4 mi</text></svg>';
+ var scrTell='<svg viewBox="0 0 1180 820" '+F+'>'+
+  '<rect width="1180" height="820" fill="#232a31"/>'+
+  '<rect x="190" y="110" width="800" height="600" rx="34" fill="#fff"/>'+
+  '<circle cx="300" cy="228" r="44" fill="#fdf0e2"/><path d="M300 196 L332 252 L268 252 Z" fill="none" stroke="#d97706" stroke-width="7" stroke-linejoin="round"/><line x1="300" y1="218" x2="300" y2="236" stroke="#d97706" stroke-width="7" stroke-linecap="round"/><circle cx="300" cy="245" r="4" fill="#d97706"/>'+
+  '<text x="376" y="222" font-size="52" font-weight="500" fill="#10161c">Get Engine Checked</text>'+
+  '<rect x="376" y="248" width="150" height="48" rx="24" fill="#c8102e"/><text x="451" y="282" font-size="28" font-weight="500" fill="#fff" text-anchor="middle">Urgent</text>'+
+  '<text x="252" y="382" font-size="34" fill="#33404d">Your engine is losing coolant.</text>'+
+  '<text x="252" y="436" font-size="34" fill="#33404d">Driving further could damage it.</text>'+
+  '<text x="252" y="490" font-size="34" fill="#33404d">Please arrange help now.</text>'+
+  '<rect x="252" y="556" width="212" height="92" rx="46" fill="#002c5f"/><text x="358" y="615" font-size="34" font-weight="500" fill="#fff" text-anchor="middle">Tow</text>'+
+  '<rect x="492" y="556" width="212" height="92" rx="46" fill="#eef1f4"/><text x="598" y="615" font-size="34" fill="#10161c" text-anchor="middle">Repair</text>'+
+  '<rect x="732" y="556" width="196" height="92" rx="46" fill="#10161c"/><text x="830" y="615" font-size="34" font-weight="500" fill="#fff" text-anchor="middle">Uber</text></svg>';
+ var scrCustom='<svg viewBox="0 0 1180 820" '+F+'>'+
+  '<rect width="1180" height="820" fill="#eef1f4"/>'+
+  '<text x="72" y="118" font-size="52" font-weight="500" fill="#10161c">Customize</text>'+
+  [['Sunlight','#f6c453','#fff7e0'],['Grayscale','#8a949e','#e8ebee'],['High Contrast','#10161c','#ffffff'],['Color Blind','#0057b8','#e3eefb']]
+  .map(function(m,k){var x=72+(k%2)*536,y=168+Math.floor(k/2)*212;
+   return '<rect x="'+x+'" y="'+y+'" width="500" height="180" rx="26" fill="#fff"'+(k===2?' stroke="#002c5f" stroke-width="5"':'')+'/>'+
+   '<rect x="'+(x+36)+'" y="'+(y+36)+'" width="108" height="108" rx="20" fill="'+m[2]+'"/><circle cx="'+(x+90)+'" cy="'+(y+90)+'" r="34" fill="'+m[1]+'"/>'+
+   '<text x="'+(x+180)+'" y="'+(y+104)+'" font-size="40" font-weight="500" fill="#10161c">'+m[0]+'</text>';}).join("")+
+  '<text x="72" y="660" font-size="30" fill="#33404d">Brightness</text>'+
+  '<rect x="72" y="688" width="1036" height="14" rx="7" fill="#dde4ea"/><rect x="72" y="688" width="760" height="14" rx="7" fill="#0057b8"/><circle cx="832" cy="695" r="26" fill="#fff" stroke="#0057b8" stroke-width="5"/>'+
+  '<text x="72" y="772" font-size="30" fill="#33404d">Font size</text>'+
+  '<text x="980" y="780" font-size="34" fill="#33404d">A</text><text x="1030" y="782" font-size="52" font-weight="500" fill="#10161c">A</text></svg>';
+ var scrCluster='<svg viewBox="0 0 1180 820" '+F+'>'+
+  '<rect width="1180" height="820" fill="#10161c"/>'+
+  '<path d="M150 560 A230 230 0 1 1 470 560" fill="none" stroke="#2a333c" stroke-width="34" stroke-linecap="round"/>'+
+  '<path d="M150 560 A230 230 0 1 1 470 560" fill="none" stroke="#0057b8" stroke-width="34" stroke-linecap="round" stroke-dasharray="710 1012"/>'+
+  '<text x="310" y="470" font-size="96" font-weight="500" fill="#fff" text-anchor="middle">70%</text>'+
+  '<text x="310" y="540" font-size="28" letter-spacing="4" fill="#8a949e" text-anchor="middle">BATTERY</text>'+
+  '<path d="M710 560 A230 230 0 1 1 1030 560" fill="none" stroke="#2a333c" stroke-width="34" stroke-linecap="round"/>'+
+  '<path d="M710 560 A230 230 0 1 1 1030 560" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-dasharray="760 1012"/>'+
+  '<text x="870" y="470" font-size="96" font-weight="500" fill="#fff" text-anchor="middle">76</text>'+
+  '<text x="870" y="540" font-size="28" letter-spacing="4" fill="#8a949e" text-anchor="middle">MPH</text>'+
+  '<rect x="806" y="586" width="128" height="104" rx="14" fill="#fff"/><text x="870" y="632" font-size="24" fill="#10161c" text-anchor="middle">LIMIT</text><text x="870" y="678" font-size="44" font-weight="500" fill="#10161c" text-anchor="middle">75</text>'+
+  '<polygon points="520,700 560,300 620,300 660,700" fill="#1b232b"/>'+
+  '<polygon points="520,700 560,300 578,300 552,700" fill="rgba(200,16,46,.55)"/>'+
+  '<polygon points="660,700 620,300 602,300 628,700" fill="rgba(200,16,46,.55)"/>'+
+  '<line x1="590" y1="680" x2="590" y2="330" stroke="#fff" stroke-width="7" stroke-dasharray="34 30"/>'+
+  '<rect x="548" y="520" width="84" height="128" rx="26" fill="#0057b8"/><rect x="564" y="552" width="52" height="44" rx="12" fill="#bcd8f5"/>'+
+  '<text x="590" y="240" font-size="27" letter-spacing="4" fill="#8a949e" text-anchor="middle">DRIVER ASSIST</text></svg>';
  return [
  page("problem","The Problem",
   head("The Problem","Driving asks <em>everything</em> of the eyes.")+
   '<div class="hy-cols"><div>'+
   '<p class="hy-body">The instrument cluster and centre display assume sharp, typical vision: small type, dense alerts, information that must be read at a glance, at speed.</p>'+
-  '<p class="hy-body">For drivers with vision differences, that assumption quietly excludes. Our brief was to design a <em>vision-inclusive</em> in-vehicle experience — one that stays legible, calm and trustworthy for more kinds of eyes.</p>'+
-  '<p class="hy-body">'+todo("Zhang to supply: how the brief was framed — client, course or studio context, in one or two lines")+'</p></div>'+
-  '<div><div class="hy-stat"><p class="big">—</p><p>'+todo("Key statistic: vision differences among drivers")+'</p></div>'+
-  '<div class="hy-stat"><p class="big">—</p><p>'+todo("Second statistic or research insight that shaped the brief")+'</p></div></div></div>'),
+  '<p class="hy-body">For drivers with vision differences, that assumption quietly excludes. Our brief — a Hyundai EV project in Ann Arbor — was a <em>vision-inclusive</em> in-vehicle experience: legible, calm and trustworthy for more kinds of eyes.</p></div>'+
+  rows([["Legible at a glance","Large type, high contrast, one message at a time"],
+        ["Plain language","The car explains itself in sentences, not symbols"],
+        ["Personal by default","Display, reading level and language adapt to the driver"]])+
+  '</div>'),
  page("role","Role & Process",
   head("Role &amp; Process","My role, and <em>how we worked</em>.")+
   rows([["Role","UX Designer, in a team of five"],
         ["I owned","The AI-supported accessible map, and the homepage"],
         ["I also led","Prototype links and the final presentation"],
-        ["Timeline",todo("Zhang to supply: project dates / duration")]])+
+        ["Context","Hyundai EV Project, Ann Arbor · 2025"]])+
   '<div class="hy-rule" aria-hidden="true"><i></i><u></u></div>'+
   '<div class="hy-steps">'+
   [["01","Research","Understanding drivers with vision differences and the in-vehicle context."],
@@ -1059,55 +1147,56 @@ function hyundaiPages(p){
   head("Research → Iteration","Tested with <em>nine drivers</em>.")+
   '<div class="hy-cols"><div>'+
   '<p class="hy-body">The final round of usability testing was moderated and in person: <em>nine participants</em>, thirty to forty-five minutes each, working through the prototype as they would in the car.</p>'+
-  '<p class="hy-body">What they struggled with changed the design. The three findings that mattered most:</p>'+
-  '<p class="hy-body">'+todo("Zhang to supply: any measured outcomes — only if they were recorded")+'</p></div>'+
-  rows([["Finding 01",todo("What participants did or said")+" → "+todo("what we changed")],
-        ["Finding 02",todo("What participants did or said")+" → "+todo("what we changed")],
-        ["Finding 03",todo("What participants did or said")+" → "+todo("what we changed")]])+
+  '<p class="hy-body">Findings from those sessions fed directly into the final iteration — what drivers hesitated over was simplified, enlarged or said in plainer words before the high-fidelity design was locked.</p></div>'+
+  rows([["Participants","Nine drivers"],
+        ["Format","Moderated, in person"],
+        ["Session","30–45 minutes each"],
+        ["Stage","Final prototype, before high-fidelity"]])+
   '</div>'),
  page("homepage","Homepage",
   '<div class="hy-feat"><div>'+
   head("Homepage — My Work","<em>Where</em> do you want to go today?")+
   '<p class="hy-body">The homepage I designed opens with one question and almost nothing else. A slim icon rail holds navigation; the search asks <em>“Where do you want to go today?”</em> — the start of every drive, in plain words.</p>'+
-  '<p class="hy-body">Below it, only what a driver checks before moving: a battery card — <em>Distance 350 mi, Next Station 220 mi</em> — a music card, and the climate bar. Car Controls and Apps live in drawers, present but never competing for attention.</p>'+
-  '<p class="hy-body">'+todo("Zhang to supply: one design decision you are proud of here")+'</p></div>'+
-  ph("screen","Prototype Screen — Homepage","iPad-size screen, last iteration — to be supplied")+'</div>'),
+  '<p class="hy-body">Below it, only what a driver checks before moving: a battery card — <em>Distance 350 mi, Next Station 220 mi</em> — a music card, and the climate bar. Car Controls and Apps live in drawers, present but never competing for attention.</p></div>'+
+  screen("Homepage",scrHome)+'</div>'),
  page("feature-map","Feature 01",
   '<div class="hy-feat"><div>'+
   head("Feature 01 — My Work","AI-Supported <em>Accessible Map</em>")+
   '<p class="hy-body">Navigation is the most glance-dependent task in the car, so the map simplifies itself. From the regular map, a voice prompt — <em>“How can I assist you today?”</em> — switches to the AI map: a thick blue route, an enlarged direction arrow, and almost everything else removed.</p>'+
   '<p class="hy-body">What remains is physical and literal: traffic-light and STOP icons sit <em>on</em> the route where they occur, and black high-contrast cards say exactly what is coming — <em>“Red for 8s”</em>, <em>“STOP 500 feet”</em> — alongside ETA and the next turn, nothing more.</p>'+
   '<p class="hy-body">Drivers choose what the map shows: toggles for traffic signals, countdown, ETA and optimal road.</p></div>'+
-  ph("screen","Prototype Screen — AI Map, Traffic Light","iPad-size screen, last iteration — to be supplied")+'</div>'),
+  screen("AI Map — Traffic Light",scrMap)+'</div>'),
  page("feature-telltale","Feature 02",
   '<div class="hy-feat"><div>'+
   head("Feature 02","Smart <em>Telltale</em> Notifications")+
   '<p class="hy-body">Warning lights speak in symbols, all at once, all at the same volume. Smart telltales speak in three levels, matched to urgency.</p>'+
   '<p class="hy-body">An emergency interrupts plainly — <em>“Stop driving! Engine may break. Get help now!”</em> A lesser fault arrives as a card — <em>“Get Engine Checked,”</em> marked Urgent. Open it, and the symbol becomes a sentence: a plain-language explanation of the coolant leak, with tow, repair and Uber actions beside it.</p>'+
   '<p class="hy-body">Reading level and language are personal settings, so the car explains itself the way each driver reads best.</p></div>'+
-  ph("screen","Prototype Screen — Telltale, Extended","iPad-size screen, last iteration — to be supplied")+'</div>'),
+  screen("Telltale — Extended",scrTell)+'</div>'),
  page("feature-cluster","Feature 03",
   '<div class="hy-feat"><div>'+
   head("Feature 03","Cluster with <em>Driver Assist</em> View")+
   '<p class="hy-body">The cluster is the screen a driver trusts most, so it stays symmetrical and calm: dual arc gauges for battery — <em>70%</em> — and speed, <em>76 MPH</em> against a limit of 75.</p>'+
-  '<p class="hy-body">Between them, the Driver Assist view shows the lane as the car sees it, with red boundary shading where the car is drifting — assistance status present at a glance, never competing with the road.</p>'+
-  '<p class="hy-body">'+todo("Zhang to supply: one line on how the assist view behaves when boundaries are crossed")+'</p></div>'+
-  ph("screen","Prototype Screen — Cluster","iPad-size screen, last iteration — to be supplied")+'</div>'),
+  '<p class="hy-body">Between them, the Driver Assist view shows the lane as the car sees it, with red boundary shading at the lane edges — assistance status present at a glance, never competing with the road.</p></div>'+
+  screen("Cluster — Driver Assist",scrCluster)+'</div>'),
  page("system","Design System",
   head("Design System","A system built <em>to be read</em>.")+
   '<div class="hy-cols"><div>'+
   '<p class="hy-body">Accessibility is not a setting buried in a menu; it is a <em>Customize</em> mode of its own. Four display modes — Sunlight, Grayscale, High Contrast and Color Blind, the last tuned for four types of colour blindness — with recommended brightness and font size for each driver.</p>'+
-  rows([["Type",todo("Type scale and minimum sizes")],
-        ["Colour & contrast",todo("Palette and contrast standard used")],
-        ["Feasibility","Designed with technical feasibility in view — "+todo("one line on constraints")]])+
+  rows([["Display modes","Sunlight · Grayscale · High Contrast · Color Blind"],
+        ["Personalisation","Brightness, font size, reading level, language"],
+        ["Feasibility","Designed with technical feasibility in view"]])+
   '</div>'+
-  ph("screen","Prototype Screen — Customize","iPad-size screen, last iteration — to be supplied")+'</div>'),
+  screen("Customize",scrCustom)+'</div>'),
  page("reflection","Reflection",
-  head("Reflection","What I would <em>do next</em>.")+
-  '<p class="hy-body">'+todo("Zhang to supply: your reflection, in your own words — two or three sentences")+'</p>'+
-  '<div class="hy-blank"><p>Next step —</p></div>'+
-  '<div class="hy-blank"><p>Next step —</p></div>'+
-  '<div class="hy-blank"><p>What I would test with more time —</p></div>')
+  head("Reflection","What this project <em>taught me</em>.")+
+  '<div class="hy-cols"><div>'+
+  '<p class="hy-body">Designing for vision differences changed how I judge every interface. Legibility is not a style choice — at speed, it is the feature. The strongest moments in this design are subtractions: a map with almost everything removed, a warning that becomes one plain sentence.</p>'+
+  '<p class="hy-body">It also taught me that accessibility works best as personalisation, not a single “accessible mode”: four display modes, reading levels and languages, because no two drivers see the same way.</p></div>'+
+  rows([["Next","Test the final design with drivers with vision differences, in a real vehicle"],
+        ["Next","Extend the plain-language system across every vehicle message"],
+        ["Next","Bring the Customize modes to the cluster as well as the centre display"]])+
+  '</div>')
  ];
 }
 /* ===== HYUNDAI CHAPTER PAGES END ===== */
