@@ -1007,10 +1007,10 @@ function bitProcessPage(p){
 }
 /* ===== BIT-PROCESS-PAGE END ===== */
 /* ===== HYUNDAI CHAPTER PAGES (framework) =====
-   Case-study pages built from the deck facts only — no invented
-   metrics, findings or quotes. Dashed frames and .hy-todo spans are
-   slots for Zhang: prototype screens (iPad size, last iteration),
-   key stats, specific findings, her reflection. */
+   Case-study pages from the deck + prototype read (last iteration,
+   iPad size) — verified details only, no invented metrics or quotes.
+   Dashed frames and .hy-todo spans are slots for Zhang: prototype
+   screens, key stats, specific findings, her reflection. */
 function hyundaiPages(p){
  function page(id,section,inner){
   return {id:"/work/"+p.slug+"/"+id,chapter:p.plain,bg:"#f9f6ef",glow:p.glow,
@@ -1065,34 +1065,43 @@ function hyundaiPages(p){
         ["Finding 02",todo("What participants did or said")+" → "+todo("what we changed")],
         ["Finding 03",todo("What participants did or said")+" → "+todo("what we changed")]])+
   '</div>'),
+ page("homepage","Homepage",
+  '<div class="hy-feat"><div>'+
+  head("Homepage — My Work","<em>Where</em> do you want to go today?")+
+  '<p class="hy-body">The homepage I designed opens with one question and almost nothing else. A slim icon rail holds navigation; the search asks <em>“Where do you want to go today?”</em> — the start of every drive, in plain words.</p>'+
+  '<p class="hy-body">Below it, only what a driver checks before moving: a battery card — <em>Distance 350 mi, Next Station 220 mi</em> — a music card, and the climate bar. Car Controls and Apps live in drawers, present but never competing for attention.</p>'+
+  '<p class="hy-body">'+todo("Zhang to supply: one design decision you are proud of here")+'</p></div>'+
+  ph("screen","Prototype Screen — Homepage","iPad-size screen, last iteration — to be supplied")+'</div>'),
  page("feature-map","Feature 01",
   '<div class="hy-feat"><div>'+
   head("Feature 01 — My Work","AI-Supported <em>Accessible Map</em>")+
-  '<p class="hy-body">Navigation is the most glance-dependent task in the car. The map I designed keeps the route legible first — and lets AI support carry the detail a driver should not have to read.</p>'+
-  '<p class="hy-body">'+todo("Zhang to supply: how the AI assistance works, in one or two lines")+'</p>'+
-  '<p class="hy-body">'+todo("Zhang to supply: one design decision you are proud of here")+'</p></div>'+
-  ph("screen","Prototype Screen — AI Map","iPad-size screen, last iteration — to be supplied")+'</div>'),
+  '<p class="hy-body">Navigation is the most glance-dependent task in the car, so the map simplifies itself. From the regular map, a voice prompt — <em>“How can I assist you today?”</em> — switches to the AI map: a thick blue route, an enlarged direction arrow, and almost everything else removed.</p>'+
+  '<p class="hy-body">What remains is physical and literal: traffic-light and STOP icons sit <em>on</em> the route where they occur, and black high-contrast cards say exactly what is coming — <em>“Red for 8s”</em>, <em>“STOP 500 feet”</em> — alongside ETA and the next turn, nothing more.</p>'+
+  '<p class="hy-body">Drivers choose what the map shows: toggles for traffic signals, countdown, ETA and optimal road.</p></div>'+
+  ph("screen","Prototype Screen — AI Map, Traffic Light","iPad-size screen, last iteration — to be supplied")+'</div>'),
  page("feature-telltale","Feature 02",
   '<div class="hy-feat"><div>'+
   head("Feature 02","Smart <em>Telltale</em> Notifications")+
-  '<p class="hy-body">Warning lights speak in symbols, all at once, all at the same volume. Smart telltale notifications prioritise what the car is saying — so the urgent reads first, and the rest waits its turn.</p>'+
-  '<p class="hy-body">'+todo("Zhang to supply: how notifications are prioritised, in one or two lines")+'</p></div>'+
-  ph("screen","Prototype Screen — Telltale","iPad-size screen, last iteration — to be supplied")+'</div>'),
+  '<p class="hy-body">Warning lights speak in symbols, all at once, all at the same volume. Smart telltales speak in three levels, matched to urgency.</p>'+
+  '<p class="hy-body">An emergency interrupts plainly — <em>“Stop driving! Engine may break. Get help now!”</em> A lesser fault arrives as a card — <em>“Get Engine Checked,”</em> marked Urgent. Open it, and the symbol becomes a sentence: a plain-language explanation of the coolant leak, with tow, repair and Uber actions beside it.</p>'+
+  '<p class="hy-body">Reading level and language are personal settings, so the car explains itself the way each driver reads best.</p></div>'+
+  ph("screen","Prototype Screen — Telltale, Extended","iPad-size screen, last iteration — to be supplied")+'</div>'),
  page("feature-cluster","Feature 03",
   '<div class="hy-feat"><div>'+
   head("Feature 03","Cluster with <em>Driver Assist</em> View")+
-  '<p class="hy-body">The cluster is the screen a driver trusts most. The driver-assist view keeps assistance status present without competing with speed, warnings and the road.</p>'+
-  '<p class="hy-body">'+todo("Zhang to supply: what the assist view shows, in one or two lines")+'</p></div>'+
+  '<p class="hy-body">The cluster is the screen a driver trusts most, so it stays symmetrical and calm: dual arc gauges for battery — <em>70%</em> — and speed, <em>76 MPH</em> against a limit of 75.</p>'+
+  '<p class="hy-body">Between them, the Driver Assist view shows the lane as the car sees it, with red boundary shading where the car is drifting — assistance status present at a glance, never competing with the road.</p>'+
+  '<p class="hy-body">'+todo("Zhang to supply: one line on how the assist view behaves when boundaries are crossed")+'</p></div>'+
   ph("screen","Prototype Screen — Cluster","iPad-size screen, last iteration — to be supplied")+'</div>'),
  page("system","Design System",
   head("Design System","A system built <em>to be read</em>.")+
-  '<div class="hy-cols">'+
+  '<div class="hy-cols"><div>'+
+  '<p class="hy-body">Accessibility is not a setting buried in a menu; it is a <em>Customize</em> mode of its own. Four display modes — Sunlight, Grayscale, High Contrast and Color Blind, the last tuned for four types of colour blindness — with recommended brightness and font size for each driver.</p>'+
   rows([["Type",todo("Type scale and minimum sizes")],
         ["Colour & contrast",todo("Palette and contrast standard used")],
-        ["Touch targets",todo("Minimum target size, and why")],
-        ["Iconography",todo("Telltale and icon approach")],
         ["Feasibility","Designed with technical feasibility in view — "+todo("one line on constraints")]])+
-  ph("screen","Design System Sheet","Components, type and colour — to be supplied")+'</div>'),
+  '</div>'+
+  ph("screen","Prototype Screen — Customize","iPad-size screen, last iteration — to be supplied")+'</div>'),
  page("reflection","Reflection",
   head("Reflection","What I would <em>do next</em>.")+
   '<p class="hy-body">'+todo("Zhang to supply: your reflection, in your own words — two or three sentences")+'</p>'+
