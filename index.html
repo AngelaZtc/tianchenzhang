@@ -593,6 +593,9 @@ box-shadow:inset -6px 0 10px rgba(90,74,50,.20),inset 3px 0 6px rgba(90,74,50,.1
 .dark .cover-rule p,.dark .scroll-hint{color:var(--muted)}
 .dark .cover-role{color:var(--ink)}
 .cover .flow-lines{opacity:.58}
+.opener .flow-lines{opacity:.40;z-index:0}
+.dark .opener .flow-lines{opacity:.52}
+.opener .folio{position:relative;z-index:2}
 .cover-sheen{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.10) 50%,rgba(206,177,137,.05) 54%,transparent 60%)}
 /* ===== COVER WARM WHITE END ===== */
 /* ===== COVER LIFE (2026-12-22): fine red-dot trail + pointer-bent flow lines =====
@@ -783,12 +786,12 @@ function capTag(p,b){return '<div class="cap"><span class="tick" aria-hidden="tr
 function runhead(l,r){return '<div class="runhead"><p>'+l+'</p><p class="rh-r">'+r+'</p></div>';}
 function folio(){return '<div class="folio"><button data-goto="contents">Contents</button><span class="f-n"><b>%FOLIO%</b> / %TOTAL%</span></div>';}
 
-function flowSVG(){
+function flowSVG(colour){
  var paths="",k,x,y;
  for(k=0;k<21;k++){
   var d="M -20 "+(214-k*7.5);
   for(x=0;x<=1020;x+=60){ y=214-k*7.5+22*Math.sin(x/260+k*0.16)+8*Math.sin(x/97+k*0.3)-x*0.045; d+=" L "+x+" "+y.toFixed(1); }
-  paths+='<path class="flow-path" data-k="'+k+'" d="'+d+'" fill="none" stroke="#c2a06b" stroke-width="0.8" opacity="'+Math.max(0.06,0.36-k*0.014).toFixed(2)+'"/>';
+  paths+='<path class="flow-path" data-k="'+k+'" d="'+d+'" fill="none" stroke="'+(colour||"#c2a06b")+'" stroke-width="0.8" opacity="'+Math.max(0.06,0.36-k*0.014).toFixed(2)+'"/>';
  }
  return '<svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">'+paths+'</svg>';
 }
@@ -878,7 +881,7 @@ function buildPages(narrow){
    (p.video?'<div><p class="k">Film</p><p><a class="op-video" href="'+p.video+'" target="_blank" rel="noopener">Watch ↗</a></p></div>':"")+
    '</div>';
   list.push({id:"/work/"+p.slug,chapter:p.plain,dark:!!p.dark,bg:p.tint,glow:p.glow,keys:["/work/"+p.slug],html:
-   '<article class="opener"><div class="op-top"><p><span class="op-dot" style="background:'+p.dot+'"></span>'+esc(p.disc)+'</p><p class="op-kind">Selected Work</p></div>'+
+   '<article class="opener"><div class="flow-lines op-flow" aria-hidden="true">'+flowSVG(p.dot)+'</div><div class="op-top"><p><span class="op-dot" style="background:'+p.dot+'"></span>'+esc(p.disc)+'</p><p class="op-kind">Selected Work</p></div>'+
    '<div class="op-mid"><h2>'+p.title+'</h2><div class="op-rule"><i></i><u></u></div></div>'+
    '<div class="op-low"><div><p class="op-abs">'+esc(p.abs)+'</p>'+
    (p.note?'<p class="op-note">'+esc(p.note)+'</p>':"")+'</div>'+meta+'</div>'+folio()+'</article>'});
