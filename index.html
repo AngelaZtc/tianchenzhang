@@ -447,7 +447,7 @@ text-align:center;padding:28px;box-sizing:border-box}
 border-top:1px solid var(--line);padding:13px 0}
 .hy-step .n{margin:2px 0 0}
 .hy-step h4{font-size:19px;margin:0}
-.hy-step p{grid-column:2;font-size:var(--m-small)}
+.hy-step .n{grid-column:1;grid-row:1}.hy-step h4{grid-column:2;grid-row:1}.hy-step p:not(.n){grid-column:2;grid-row:2;font-size:var(--m-small);line-height:1.5}
 .hy-ph{padding:22px 18px}
 .hy-ph.screen{aspect-ratio:4/3}
 .hy-ph.wide{aspect-ratio:16/10}
@@ -882,8 +882,8 @@ var PROJECTS=[
  {slug:"vision-inclusive-hmi",plain:HY_NAME,title:"Hyundai <em>Accessible Display</em>",opTitle:"Hyundai<br><em>Accessible</em> Display",opCls:"op-long",disc:"UX Design",custom:true,
   dot:"#002c5f",glow:"rgba(0,44,95,.5)",tint:"#f6f5f1",plate:"#fff",
   abs:"Vision-inclusive in-vehicle interface — UX design. Seeing the road, differently: an infotainment and cluster experience for drivers with vision differences.",
-  note:"UX Designer — AI map · homepage · prototype",
-  meta:[["Client","UMSI × Hyundai"],["Team","Team of five"],["Timeline","Jan–Apr 2025"]],
+  note:"Team project — full UI system redesigned solo, 2026",
+  meta:[["Client","UMSI × Hyundai"],["Team","Group 7 · team of five"],["Timeline","Jan–Apr 2025 · redesigned 2026"]],
   boards:[]},
  {slug:"words-in-ink",plain:"Words in Ink",title:"Words <em>in Ink</em>",disc:"Website",dot:"#8c0303",
   glow:"rgba(150,10,10,.52)",tint:"#f8f6f1",plate:"#fff",
@@ -1130,18 +1130,18 @@ function hyundaiPages(p){
         ["Personal by default","Visual modes and reading levels adapt to the driver"]])+
   '</div>'),
  page("role","Role & Process",
-  head("Role &amp; Process","My role, and <em>how we worked</em>.")+
-  rows([["Role","UX Designer, in a team of five"],
-        ["I owned","The AI-supported accessible map, and the homepage"],
-        ["I also led","Prototype links and the final presentation"],
-        ["Context","UMSI × Hyundai · Jan–Apr 2025"]])+
+  head("Team &amp; Process","A team project, then <em>a solo redesign</em>.")+
+  rows([["Team","UMSI × Hyundai · Group 7, five designers and researchers"],
+        ["Then","After the team project, I redesigned the full UI system myself"],
+        ["Shown here","The 2026 refinement — every interface reworked as one system"],
+        ["Context","Jan–Apr 2025 · redesigned 2026"]])+
   '<div class="hy-rule" aria-hidden="true"><i></i><u></u></div>'+
   '<div class="hy-steps">'+
   [["01","Research","Literature review, 5 interviews, a 13-person survey; 5 brands, 30+ sources compared."],
    ["02","Concept","Two personas — Max, 68, low vision; Lisa, night-glare commuter — set the direction."],
    ["03","Prototype","Concept testing with 7 drivers, then an interactive prototype."],
    ["04","Usability testing","Moderated, in-person sessions with nine participants."],
-   ["05","High-fidelity","Refining the final interface and design system."]]
+   ["05","Redesign · 2026","I reworked every interface — homepage, map, telltales, customize, cluster — as one mature system."]]
    .map(function(st){return '<div class="hy-step"><p class="n">'+st[0]+'</p><h4>'+st[1]+'</h4><p>'+st[2]+'</p></div>';}).join("")+
   '</div>'),
  page("research","Research → Iteration",
@@ -1156,13 +1156,13 @@ function hyundaiPages(p){
   '</div>'),
  page("homepage","Homepage",
   '<div class="hy-feat"><div>'+
-  head("Homepage — My Work","<em>Where</em> do you want to go today?")+
-  '<p class="hy-body">The homepage I designed opens with one question and almost nothing else. A slim icon rail holds navigation; the search asks <em>“Where do you want to go today?”</em> — the start of every drive, in plain words.</p>'+
+  head("Homepage","<em>Where</em> do you want to go today?")+
+  '<p class="hy-body">The homepage opens with one question and almost nothing else. A slim icon rail holds navigation; the search asks <em>“Where do you want to go today?”</em> — the start of every drive, in plain words.</p>'+
   '<p class="hy-body">Below it, only what a driver checks before moving: battery — <em>350 mi, next station 220 mi</em> — music, and climate. Car Controls and Apps wait in drawers.</p></div>'+
   screen("Homepage","hy-home")+'</div>'),
  page("feature-map","Feature 01",
   '<div class="hy-feat"><div>'+
-  head("Feature 01 — My Work","AI-Supported <em>Accessible Map</em>")+
+  head("Feature 01","AI-Supported <em>Accessible Map</em>")+
   '<p class="hy-body">Navigation is the most glance-dependent task in the car, so the map simplifies itself. A voice prompt — <em>“How can I assist you today?”</em> — switches to the AI map: a thick blue route, an enlarged arrow, almost everything else removed.</p>'+
   '<p class="hy-body">What remains is literal: traffic-light and STOP icons sit <em>on</em> the route, and black high-contrast cards say what is coming — <em>“Red for 8s”</em>, <em>“STOP 500 feet”</em> — with ETA and the next turn, nothing more.</p>'+
   '<p class="hy-body">Drivers choose what the map shows: toggles for traffic signals, countdown, ETA and optimal road.</p></div>'+
@@ -1193,7 +1193,7 @@ function hyundaiPages(p){
   head("Reflection","What this project <em>taught me</em>.")+
   '<div class="hy-cols"><div>'+
   '<p class="hy-body">Designing for vision differences changed how I judge every interface. Legibility is not a style choice — at speed, it is the feature. The strongest moments here are subtractions: a map with almost everything removed, a warning become one plain sentence.</p>'+
-  '<p class="hy-body">And accessibility works best as personalisation, not one “accessible mode” — because no two drivers see the same way.</p></div>'+
+  '<p class="hy-body">And accessibility works best as personalisation, not one “accessible mode” — because no two drivers see the same way. Returning in 2026 to redesign the whole system alone, I kept that lesson at the centre of every screen.</p></div>'+
   rows([["Next","Test the final design with drivers with vision differences, in a real vehicle"],
         ["Next","Extend the plain-language system across every vehicle message"],
         ["Next","Bring the Customize modes to the cluster as well as the centre display"]])+
