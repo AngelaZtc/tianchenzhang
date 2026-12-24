@@ -394,6 +394,7 @@ font-weight:500;color:var(--muted);margin:0 0 10px}
 .hy-page::-webkit-scrollbar{display:none}
 .hy-main{flex:1 0 auto;min-height:0;margin:0 var(--gut);display:flex;flex-direction:column;
 justify-content:center;padding:4.5vh 0 3.5vh;font-family:var(--sans)}
+.hy-main>*{flex:none;min-width:0}
 .hy-kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;
 color:#002c5f;margin:0 0 14px}
 .hy-kicker i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#002c5f;
@@ -461,7 +462,7 @@ border-top:1px solid var(--line);padding:13px 0}
 .hy-screen svg{width:100%;height:auto;display:block;border:1px solid rgba(22,19,15,.16);
 box-shadow:0 18px 44px rgba(46,35,18,.16);background:#f4f6f8}
 .hy-screen figcaption{display:flex;align-items:center;gap:14px;margin-top:13px;
-font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+font-family:var(--serif);font-style:italic;font-size:16px;font-weight:400;color:#4f483d}
 .hy-screen figcaption i{width:24px;height:2px;background:var(--red);flex:none}
 /* ===== HYUNDAI CHAPTER END ===== */
 /* ---------- lightbox ---------- */
@@ -883,7 +884,7 @@ var PROJECTS=[
   dot:"#002c5f",glow:"rgba(0,44,95,.5)",tint:"#f6f5f1",plate:"#fff",
   abs:"Vision-inclusive in-vehicle interface — UX design. Seeing the road, differently: an infotainment and cluster experience for drivers with vision differences.",
   note:"Team project — full UI system redesigned solo, 2026",
-  meta:[["Client","UMSI × Hyundai"],["Team","Group 7 · team of five"],["Timeline","Jan–Apr 2025 · redesigned 2026"]],
+  meta:[["Client","UMSI × Hyundai"],["Team","Team of five"],["Timeline","Jan–Apr 2025 · redesigned 2026"]],
   boards:[]},
  {slug:"words-in-ink",plain:"Words in Ink",title:"Words <em>in Ink</em>",disc:"Website",dot:"#8c0303",
   glow:"rgba(150,10,10,.52)",tint:"#f8f6f1",plate:"#fff",
@@ -1131,7 +1132,7 @@ function hyundaiPages(p){
   '</div>'),
  page("role","Role & Process",
   head("Team &amp; Process","A team project, then <em>a solo redesign</em>.")+
-  rows([["Team","UMSI × Hyundai · Group 7, five designers and researchers"],
+  rows([["Team","UMSI × Hyundai · five designers and researchers"],
         ["Then","After the team project, I redesigned the full UI system myself"],
         ["Shown here","The 2026 refinement — every interface reworked as one system"],
         ["Context","Jan–Apr 2025 · redesigned 2026"]])+
@@ -1156,30 +1157,30 @@ function hyundaiPages(p){
   '</div>'),
  page("homepage","Homepage",
   '<div class="hy-feat"><div>'+
-  head("Homepage","<em>Where</em> do you want to go today?")+
-  '<p class="hy-body">The homepage opens with one question and almost nothing else. A slim icon rail holds navigation; the search asks <em>“Where do you want to go today?”</em> — the start of every drive, in plain words.</p>'+
+  head("Homepage","<em>Where</em> do you want to go?")+
+  '<p class="hy-body">The homepage opens with one question and almost nothing else. A slim icon rail holds navigation; the search asks <em>“Where do you want to go?”</em> — the start of every drive, in plain words.</p>'+
   '<p class="hy-body">Below it, only what a driver checks before moving: battery — <em>350 mi, next station 220 mi</em> — music, and climate. Car Controls and Apps wait in drawers.</p></div>'+
-  screen("Homepage","hy-home")+'</div>'),
+  screen("Homepage","hy-home-v5")+'</div>'),
  page("feature-map","Feature 01",
   '<div class="hy-feat"><div>'+
   head("Feature 01","AI-Supported <em>Accessible Map</em>")+
   '<p class="hy-body">Navigation is the most glance-dependent task in the car, so the map simplifies itself. A voice prompt — <em>“How can I assist you today?”</em> — switches to the AI map: a thick blue route, an enlarged arrow, almost everything else removed.</p>'+
   '<p class="hy-body">What remains is literal: traffic-light and STOP icons sit <em>on</em> the route, and black high-contrast cards say what is coming — <em>“Red for 8s”</em>, <em>“STOP 500 feet”</em> — with ETA and the next turn, nothing more.</p>'+
   '<p class="hy-body">Drivers choose what the map shows: toggles for traffic signals, countdown, ETA and optimal road.</p></div>'+
-  screen("AI Map — Traffic Light","hy-map")+'</div>'),
+  screen("AI Map","hy-map-v5")+'</div>'),
  page("feature-telltale","Feature 02",
   '<div class="hy-feat"><div>'+
   head("Feature 02","Smart <em>Telltale</em> Notifications")+
   '<p class="hy-body">Warning lights speak in symbols, all at once, all at the same volume. Smart telltales speak in three levels, matched to urgency.</p>'+
-  '<p class="hy-body">An emergency interrupts plainly — <em>“Stop driving! Engine may break. Get help now!”</em> A lesser fault arrives as a card — <em>“Get Engine Checked,”</em> Urgent. Open it and the symbol becomes a sentence: the coolant leak explained, with tow, repair and Uber beside it.</p>'+
+  '<p class="hy-body">An emergency interrupts plainly — <em>“Stop driving! Engine may break. Get help now!”</em> A lesser fault arrives as a card — <em>“Coolant leak warning,”</em> Urgent. The symbol becomes a sentence — <em>“Your engine may overheat — please avoid driving”</em> — with tow, repair and Uber beside it.</p>'+
   '<p class="hy-body">Reading level and language are personal settings, so the car explains itself the way each driver reads best.</p></div>'+
-  screen("Telltale — Extended","hy-tell")+'</div>'),
+  screen("Smart Telltale — Coolant leak warning","hy-tell-v5")+'</div>'),
  page("feature-cluster","Feature 03",
   '<div class="hy-feat"><div>'+
   head("Feature 03","Cluster with <em>Driver Assist</em> View")+
-  '<p class="hy-body">The cluster is the screen a driver trusts most, so it stays symmetrical and calm: dual arc gauges for battery — <em>70%</em> — and speed, <em>76 MPH</em> against a limit of 75.</p>'+
-  '<p class="hy-body">Between them, the Driver Assist view shows the lane as the car sees it, with red boundary shading at the lane edges — assistance status present at a glance, never competing with the road.</p></div>'+
-  screen("Cluster — Driver Assist","hy-cluster")+'</div>'),
+  '<p class="hy-body">The cluster is the screen a driver trusts most, so it stays symmetrical and calm: a segmented battery bar — <em>70%, 245 mi range</em> — and one enormous speed, <em>76 mph</em> against a limit of 75.</p>'+
+  '<p class="hy-body">Below it, the Driver Assist view shows the car in its lane; the next turn — <em>1 mi, S Main St</em> — sits at the edge. Assistance status present at a glance, never competing with the road.</p></div>'+
+  screen("Cluster — Driver Assist","hy-cluster-v5")+'</div>'),
  page("system","Design System",
   head("Design System","A system built <em>to be read</em>.")+
   '<div class="hy-cols"><div>'+
@@ -1188,7 +1189,7 @@ function hyundaiPages(p){
         ["Guidelines","Google accessibility · NHTSA · Android Auto"],
         ["Redundant coding","Colour + shape + text; voice as an optional second channel"]])+
   '</div>'+
-  screen("Customize","hy-custom")+'</div>'),
+  screen("Customize — Display","hy-custom-v5")+'</div>'),
  page("reflection","Reflection",
   head("Reflection","What this project <em>taught me</em>.")+
   '<div class="hy-cols"><div>'+
