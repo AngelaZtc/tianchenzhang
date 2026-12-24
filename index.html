@@ -457,7 +457,7 @@ border-top:1px solid var(--line);padding:13px 0}
 .hy-blank{min-height:48px}
 }
 .hy-screen{margin:0;min-width:0;position:relative}
-.stop-alert{position:absolute;left:13.5%;bottom:17%;width:27.8%;border-radius:24px;box-shadow:0 16px 40px rgba(13,31,64,.2);opacity:0;animation:stopPop 6s ease-in-out infinite;pointer-events:none}
+.stop-alert{position:absolute;inset:0;width:100%;height:calc(100% - 29px);object-fit:contain;border-radius:18px;opacity:0;animation:stopPop 6s ease-in-out infinite;pointer-events:none}
 @keyframes stopPop{0%,8%{opacity:0;transform:translateY(16px) scale(.94)}16%,48%{opacity:1;transform:none}60%,100%{opacity:0;transform:translateY(8px) scale(.97)}}
 .opener h2.op-long{font-size:clamp(42px,5.6cqw,82px);line-height:1.04;max-width:11em}
 .hy-screen img{width:100%;height:auto;max-height:62vh;object-fit:contain;display:block;border:1px solid rgba(22,19,15,.16);border-radius:18px;box-shadow:0 18px 44px rgba(46,35,18,.16);background:#f4f6f8}
@@ -1037,8 +1037,9 @@ function hyundaiPages(p){
    return '<li><p class="r-k">'+r[0]+'</p><p class="r-v">'+r[1]+'</p></li>';}).join("")+'</ul>';
  }
  function screen(label,src){
-  var alert=src.indexOf("hy-map")===0?'<img class="stop-alert" src="assets/projects2/stop-card.svg" alt="" aria-hidden="true">':'';
-  return '<figure class="hy-screen"><img src="assets/projects2/'+src+'.svg" alt="Hyundai Accessible Display — '+label+'" loading="lazy" decoding="async" draggable="false">'+alert+
+  var isMap=src.indexOf("hy-map")===0;
+  var alert=isMap?'<img class="stop-alert" src="assets/projects2/hy-map-v5.svg" alt="" aria-hidden="true">':'';
+  return '<figure class="hy-screen"><img src="assets/projects2/'+(isMap?"hy-map-nostop":src)+'.svg" alt="Hyundai Accessible Display — '+label+'" loading="lazy" decoding="async" draggable="false">'+alert+
    '<figcaption><i aria-hidden="true"></i>'+label+'</figcaption></figure>';
  }
  var F='font-family="Jost,sans-serif" font-weight="300"';
