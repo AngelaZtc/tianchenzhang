@@ -884,7 +884,7 @@ var PROJECTS=[
   boards:[["beauty-1","Project description"],["beauty-2","Personas"],["beauty-3","Style guide"],["beauty-4","Icons & logo"],["beauty-5","App design"],["beauty-6","Applications"]]},
  {slug:"vision-inclusive-hmi",plain:HY_NAME,title:"Hyundai <em>Accessible Display</em>",opTitle:"Hyundai<br><em>Accessible</em> Display",opCls:"op-long",disc:"UX Design",custom:true,
   dot:"#002c5f",glow:"rgba(0,44,95,.5)",tint:"#f6f5f1",plate:"#fff",
-  abs:"Vision-inclusive in-vehicle interface — UX design. Seeing the road, differently: an infotainment and cluster experience for drivers with vision differences.",
+  abs:"Vision-inclusive in-vehicle interface for drivers with vision differences.",
   note:"Team project — full UI system redesigned solo, 2026",
   meta:[["Client","UMSI × Hyundai"],["Team","Team of five"],["Timeline","Jan–Apr 2025 · redesigned 2026"]],
   boards:[]},
@@ -1128,80 +1128,78 @@ function hyundaiPages(p){
  page("problem","The Problem",
   head("The Problem","Driving asks <em>everything</em> of the eyes.")+
   '<div class="hy-cols"><div>'+
-  '<p class="hy-body">The cluster and centre display assume sharp, typical vision — yet over <em>150 million Americans</em> live with refractive error, and <em>2.2% of drivers</em> have colour-vision deficiency.</p>'+
-  '<p class="hy-body">Farsighted, nearsighted, colour blindness, astigmatism: at night, in glare, in bad weather, small type and dense alerts quietly exclude. Our brief was a <em>vision-inclusive</em> display — legible, calm, trustworthy for more kinds of eyes.</p></div>'+
-  rows([["Legible at a glance","Large type, high contrast, 48px+ targets"],
-        ["Never colour alone","Colour paired with shape and text"],
-        ["Personal by default","Visual modes and reading levels adapt to the driver"]])+
+  '<p class="hy-body">Car displays assume sharp, typical vision. Yet over <em>150 million Americans</em> have refractive error; <em>2.2% of drivers</em> have colour-vision deficiency.</p>'+
+  '<p class="hy-body">At night, in glare, small type and dense alerts exclude. The brief: a <em>vision-inclusive</em> display — legible, calm, trustworthy.</p></div>'+
+  rows([["At a glance","Large type · high contrast · 48px+ targets"],
+        ["Never colour alone","Colour + shape + text"],
+        ["Personal","Modes and reading levels per driver"]])+
   '</div>'),
  page("role","Role & Process",
   head("Team &amp; Process","A team project, then <em>a solo redesign</em>.")+
-  rows([["Team","UMSI × Hyundai · five designers and researchers"],
-        ["Then","After the team project, I redesigned the full UI system myself"],
-        ["Shown here","The 2026 refinement — every interface reworked as one system"],
-        ["Context","Jan–Apr 2025 · redesigned 2026"]])+
+  rows([["Team","UMSI × Hyundai · five people"],
+        ["Then","I redesigned the full UI system solo"],
+        ["Shown here","The 2026 refinement, one system"]])+
   '<div class="hy-rule" aria-hidden="true"><i></i><u></u></div>'+
   '<div class="hy-steps">'+
-  [["01","Research","Literature review, 5 interviews, a 13-person survey; 5 brands, 30+ sources compared."],
-   ["02","Concept","Two personas — Max, 68, low vision; Lisa, night-glare commuter — set the direction."],
-   ["03","Prototype","Concept testing with 7 drivers, then an interactive prototype."],
-   ["04","Usability testing","Moderated, in-person sessions with nine participants."],
-   ["05","Redesign · 2026","I reworked every interface — homepage, map, telltales, customize, cluster — as one mature system."]]
+  [["01","Research","5 interviews · 13-person survey · 5 brands compared."],
+   ["02","Concept","Personas: Max, 68, low vision; Lisa, night glare."],
+   ["03","Prototype","Concept-tested with 7 drivers."],
+   ["04","Usability testing","Nine participants, moderated, in person."],
+   ["05","Redesign · 2026","Every interface reworked solo, as one system."]]
    .map(function(st){return '<div class="hy-step"><p class="n">'+st[0]+'</p><h4>'+st[1]+'</h4><p>'+st[2]+'</p></div>';}).join("")+
   '</div>'),
  page("research","Research → Iteration",
   head("Research → Iteration","Tested with <em>nine drivers</em>.")+
   '<div class="hy-cols"><div>'+
-  '<p class="hy-body">Research ran in layers: literature review, <em>5 interviews</em>, a <em>13-person survey</em>, competitive analysis of Hyundai, Tesla, Ford, GM and Toyota across <em>30+ sources</em> — then concept testing with 7, and usability testing with <em>nine participants</em>, moderated, in person, 30–45 minutes each.</p>'+
-  '<p class="hy-body">Night glare was hardest; small, low-contrast warnings were missed. Drivers asked for large buttons, optional voice, and custom font and colour. So we labelled icons, layered warning explanations, brought reading level upfront, simplified map layers, and made voice frequency controllable.</p></div>'+
-  rows([["Max, 68","Retired lawyer, Los Angeles — low vision, colour blindness"],
-        ["Lisa","Commuter — nearsighted, astigmatism, night glare"],
-        ["Testing","7 concept · 9 usability, moderated in person"],
-        ["Session","30–45 minutes each"]])+
+  '<p class="hy-body">Literature review, <em>5 interviews</em>, <em>13-person survey</em>, 5 brands across <em>30+ sources</em> — then concept testing (7) and usability testing (<em>nine drivers</em>, 30–45 min each).</p>'+
+  '<p class="hy-body">Night glare was hardest; small warnings were missed. In response: labelled icons, layered warnings, reading level upfront, simpler map, controllable voice.</p></div>'+
+  rows([["Max, 68","Low vision · colour blindness"],
+        ["Lisa","Nearsighted · astigmatism · night glare"],
+        ["Testing","7 concept · 9 usability"]])+
   '</div>'),
  page("homepage","Homepage",
   '<div class="hy-feat"><div>'+
   head("Homepage","<em>Where</em> do you want to go?")+
-  '<p class="hy-body">The homepage opens with one question and almost nothing else. A slim icon rail holds navigation; the search asks <em>“Where do you want to go?”</em> — the start of every drive, in plain words.</p>'+
-  '<p class="hy-body">Below it, only what a driver checks before moving: battery — <em>350 mi, next station 220 mi</em> — music, and climate. Car Controls and Apps wait in drawers.</p></div>'+
+  '<p class="hy-body">One question, almost nothing else: <em>“Where do you want to go?”</em></p>'+
+  '<p class="hy-body">Below, only pre-drive checks: <em>350 mi range</em>, music, climate. Everything else waits in drawers.</p></div>'+
   screen("Homepage","hy-home-v5")+'</div>'),
  page("feature-map","Feature 01",
   '<div class="hy-feat"><div>'+
   head("Feature 01","AI-Supported <em>Accessible Map</em>")+
-  '<p class="hy-body">Navigation is the most glance-dependent task in the car, so the map simplifies itself. A voice prompt — <em>“How can I assist you today?”</em> — switches to the AI map: a thick blue route, an enlarged arrow, almost everything else removed.</p>'+
-  '<p class="hy-body">What remains is literal: traffic-light and STOP icons sit <em>on</em> the route, and black high-contrast cards say what is coming — <em>“Red for 8s”</em>, <em>“STOP 500 feet”</em> — with ETA and the next turn, nothing more.</p>'+
-  '<p class="hy-body">Drivers choose what the map shows: toggles for traffic signals, countdown, ETA and optimal road.</p></div>'+
+  '<p class="hy-body">The AI map strips navigation to a thick blue route and an enlarged arrow.</p>'+
+  '<p class="hy-body">Signal icons sit <em>on</em> the route; black cards announce what is coming — <em>“Red for 8s”</em>, <em>“STOP 500 feet”</em>.</p>'+
+  '<p class="hy-body">Signals, countdown, ETA: each toggleable.</p></div>'+
   screen("AI Map","hy-map-v5")+'</div>'),
  page("feature-telltale","Feature 02",
   '<div class="hy-feat"><div>'+
   head("Feature 02","Smart <em>Telltale</em> Notifications")+
-  '<p class="hy-body">Warning lights speak in symbols, all at once, all at the same volume. Smart telltales speak in three levels, matched to urgency.</p>'+
-  '<p class="hy-body">An emergency interrupts plainly — <em>“Stop driving! Engine may break. Get help now!”</em> A lesser fault arrives as a card — <em>“Coolant leak warning,”</em> Urgent. The symbol becomes a sentence — <em>“Your engine may overheat — please avoid driving”</em> — with tow, repair and Uber beside it.</p>'+
-  '<p class="hy-body">Reading level and language are personal settings, so the car explains itself the way each driver reads best.</p></div>'+
+  '<p class="hy-body">Warnings in three levels, matched to urgency — not symbols at one volume.</p>'+
+  '<p class="hy-body">Emergency: <em>“Stop driving! Engine may break.”</em> Lesser faults arrive as plain sentences — <em>“Your engine may overheat”</em> — with tow, repair, Uber beside them.</p>'+
+  '<p class="hy-body">Reading level and language are personal settings.</p></div>'+
   screen("Smart Telltale — Coolant leak warning","hy-tell-v5")+'</div>'),
  page("feature-cluster","Feature 03",
   '<div class="hy-feat"><div>'+
   head("Feature 03","Cluster with <em>Driver Assist</em> View")+
-  '<p class="hy-body">The cluster is the screen a driver trusts most, so it stays symmetrical and calm: a segmented battery bar — <em>70%, 245 mi range</em> — and one enormous speed, <em>76 mph</em> against a limit of 75.</p>'+
-  '<p class="hy-body">Below it, the Driver Assist view shows the car in its lane; the next turn — <em>1 mi, S Main St</em> — sits at the edge. Assistance status present at a glance, never competing with the road.</p></div>'+
+  '<p class="hy-body">Calm and symmetrical: small segmented battery — <em>70%, 245 mi</em> — and one enormous speed, <em>76 mph</em>.</p>'+
+  '<p class="hy-body">Driver Assist shows the car in its lane; next turn at the edge. Nothing competes with the road.</p></div>'+
   screen("Cluster — Driver Assist","hy-cluster-v5")+'</div>'),
  page("system","Design System",
   head("Design System","A system built <em>to be read</em>.")+
   '<div class="hy-cols"><div>'+
-  '<p class="hy-body">Accessibility is not buried in a menu; it is a <em>Customize</em> mode of its own — Sunlight, Grayscale, High Contrast and Color Blind (tuned for four types of colour blindness), with recommended brightness and font size.</p>'+
-  rows([["Brand blues","#003984 · #0168F0, glanceable by design"],
+  '<p class="hy-body"><em>Customize</em> is its own mode: Sunlight, Grayscale, High Contrast, Color Blind — plus brightness and font size.</p>'+
+  rows([["Brand blues","#003984 · #0168F0"],
         ["Guidelines","Google accessibility · NHTSA · Android Auto"],
-        ["Redundant coding","Colour + shape + text; voice as an optional second channel"]])+
+        ["Coding","Colour + shape + text · optional voice"]])+
   '</div>'+
   screen("Customize — Display","hy-custom-v5")+'</div>'),
  page("reflection","Reflection",
   head("Reflection","What this project <em>taught me</em>.")+
   '<div class="hy-cols"><div>'+
-  '<p class="hy-body">Designing for vision differences changed how I judge every interface. Legibility is not a style choice — at speed, it is the feature. The strongest moments here are subtractions: a map with almost everything removed, a warning become one plain sentence.</p>'+
-  '<p class="hy-body">And accessibility works best as personalisation, not one “accessible mode” — because no two drivers see the same way. Returning in 2026 to redesign the whole system alone, I kept that lesson at the centre of every screen.</p></div>'+
-  rows([["Next","Test the final design with drivers with vision differences, in a real vehicle"],
-        ["Next","Extend the plain-language system across every vehicle message"],
-        ["Next","Bring the Customize modes to the cluster as well as the centre display"]])+
+  '<p class="hy-body">At speed, legibility is the feature. The strongest moves here are subtractions: an emptied map, a warning become one sentence.</p>'+
+  '<p class="hy-body">Accessibility is personalisation, not one mode — no two drivers see alike.</p></div>'+
+  rows([["Next","Test in a real vehicle, with vision-difference drivers"],
+        ["Next","Plain language for every vehicle message"],
+        ["Next","Customize modes on the cluster too"]])+
   '</div>')
  ];
 }
