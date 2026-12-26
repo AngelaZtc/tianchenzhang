@@ -1142,7 +1142,7 @@ function hyundaiPages(p){
   '<div class="hy-rule" aria-hidden="true"><i></i><u></u></div>'+
   '<div class="hy-steps">'+
   [["01","Research","5 interviews · 13-person survey · 5 brands compared."],
-   ["02","Concept","Personas: Max, 68, low vision; Lisa, night glare."],
+   ["02","Concept","Personas: Max, retired lawyer, low vision; Lisa, commuter, night glare."],
    ["03","Prototype","Concept-tested with 7 drivers."],
    ["04","Usability testing","Nine participants, moderated, in person."],
    ["05","Redesign · 2026","Every interface reworked solo, as one system."]]
@@ -1153,40 +1153,40 @@ function hyundaiPages(p){
   '<div class="hy-cols"><div>'+
   '<p class="hy-body">Literature review, <em>5 interviews</em>, <em>13-person survey</em>, 5 brands across <em>30+ sources</em> — then concept testing (7) and usability testing (<em>nine drivers</em>, 30–45 min each).</p>'+
   '<p class="hy-body">Night glare was hardest; small warnings were missed. In response: labelled icons, layered warnings, reading level upfront, simpler map, controllable voice.</p></div>'+
-  rows([["Max, 68","Low vision · colour blindness"],
-        ["Lisa","Nearsighted · astigmatism · night glare"],
+  rows([["Max · retired lawyer","Low vision · colour blindness"],
+        ["Lisa · commuter","Nearsighted · astigmatism · night glare"],
         ["Testing","7 concept · 9 usability"]])+
   '</div>'),
  page("homepage","Homepage",
   '<div class="hy-feat"><div>'+
   head("Homepage","<em>Where</em> do you want to go?")+
-  '<p class="hy-body">One question, almost nothing else: <em>“Where do you want to go?”</em></p>'+
-  '<p class="hy-body">Below, only pre-drive checks: <em>350 mi range</em>, music, climate. Everything else waits in drawers.</p></div>'+
+  '<p class="hy-body">One question first: <em>“Where do you want to go?”</em></p>'+
+  '<p class="hy-body">Home and Work one tap away; beside them <em>350 mi range (75%)</em>, next station <em>220 mi</em>, music, climate.</p></div>'+
   screen("Homepage","hy-home-v5")+'</div>'),
  page("feature-map","Feature 01",
   '<div class="hy-feat"><div>'+
   head("Feature 01","AI-Supported <em>Accessible Map</em>")+
   '<p class="hy-body">The AI map strips navigation to a thick blue route and an enlarged arrow.</p>'+
-  '<p class="hy-body">Signal icons sit <em>on</em> the route; black cards announce what is coming — <em>“Red for 8s”</em>, <em>“STOP 500 feet”</em>.</p>'+
-  '<p class="hy-body">Signals, countdown, ETA: each toggleable.</p></div>'+
+  '<p class="hy-body">One navy card carries the next turn — <em>1 Mile, S Main St</em> — while the <em>STOP</em> sign sits on the route itself.</p>'+
+  '<p class="hy-body">Speed limit <em>35 mph</em>, ETA <em>21 mins</em> at the edges; signals and countdown toggleable.</p></div>'+
   screen("AI Map","hy-map-v5")+'</div>'),
  page("feature-telltale","Feature 02",
   '<div class="hy-feat"><div>'+
   head("Feature 02","Smart <em>Telltale</em> Notifications")+
   '<p class="hy-body">Warnings in three levels, matched to urgency — not symbols at one volume.</p>'+
-  '<p class="hy-body">Emergency: <em>“Stop driving! Engine may break.”</em> Lesser faults arrive as plain sentences — <em>“Your engine may overheat”</em> — with tow, repair, Uber beside them.</p>'+
+  '<p class="hy-body">Here, an <em>URGENT</em> coolant leak in one plain sentence — <em>“Your engine may overheat — please avoid driving”</em> — with tow, two repair shops and Uber, each one tap to call.</p>'+
   '<p class="hy-body">Reading level and language are personal settings.</p></div>'+
   screen("Smart Telltale — Coolant leak warning","hy-tell-v5")+'</div>'),
  page("feature-cluster","Feature 03",
   '<div class="hy-feat"><div>'+
   head("Feature 03","Cluster with <em>Driver Assist</em> View")+
-  '<p class="hy-body">Calm and symmetrical: small segmented battery — <em>70%, 245 mi</em> — and one enormous speed, <em>76 mph</em>.</p>'+
-  '<p class="hy-body">Driver Assist shows the car in its lane; next turn at the edge. Nothing competes with the road.</p></div>'+
+  '<p class="hy-body">Speed first: one enormous <em>76 mph</em> against a <em>75</em> limit, gear <em>D</em> above.</p>'+
+  '<p class="hy-body">Segmented battery — <em>70%, 245 mi range</em> — at left; Driver Assist lane view below; next turn <em>1 mi, S Main St</em> at right.</p></div>'+
   screen("Cluster — Driver Assist","hy-cluster-v5")+'</div>'),
  page("system","Design System",
   head("Design System","A system built <em>to be read</em>.")+
   '<div class="hy-cols"><div>'+
-  '<p class="hy-body"><em>Customize</em> is its own mode: Sunlight, Grayscale, High Contrast, Color Blind — plus brightness and font size.</p>'+
+  '<p class="hy-body"><em>Customize</em>: Sunlight, High Contrast, Grayscale, Color Blind — four colour-blindness types, live preview (<em>Deuteranopia</em> shown), brightness and font size below.</p>'+
   rows([["Brand blues","#003984 · #0168F0"],
         ["Guidelines","Google accessibility · NHTSA · Android Auto"],
         ["Coding","Colour + shape + text · optional voice"]])+
